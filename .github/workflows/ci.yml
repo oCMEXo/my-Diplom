@@ -78,6 +78,9 @@ jobs:
           set -o pipefail
           pnpm test 2>&1 | tee test.log
 
+      - name: API test coverage (at least 70%)
+        run: pnpm --filter @collab/api test:coverage
+
       - name: Show the failed tests
         if: failure()
         run: |

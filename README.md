@@ -85,6 +85,13 @@ and the migrations are next to it in `packages/db/prisma/migrations`. `pnpm db:m
 whole structure, so nothing is done by hand. `pnpm db:schema-sql` rebuilds `docs/db/schema.sql` from the
 schema.
 
+## Back end
+
+The server is Node.js with Fastify, PostgreSQL through the Prisma ORM, and layers of routes, services and
+data access. Which requirement is where, and how to check it, is in [docs/backend](docs/backend/README.md).
+The API tests cover 94% of the code; `pnpm --filter @collab/api test:coverage` shows it, and the build
+fails below 70%.
+
 ## API documentation
 
 The REST API is described in OpenAPI 3.0, made from the code and checked with Redocly. Everything is
@@ -219,6 +226,7 @@ More in [docs/deploy-gcp.md](docs/deploy-gcp.md) and [docs/roadmap.md](docs/road
 - [docs/deploy-local.md](docs/deploy-local.md), [docs/deploy-gcp.md](docs/deploy-gcp.md),
   [docs/deploy-aws.md](docs/deploy-aws.md): deployment
 - [docs/thesis](docs/thesis): thesis chapters
+- [docs/backend](docs/backend/README.md): back end (layers, error handling, logging, coverage)
 - [docs/api](docs/api/README.md): API documentation (OpenAPI file, getting started, integration guides)
 - Swagger UI: `http://localhost:3001/docs`, Redoc: `http://localhost:3001/docs/reference` while the API is running
 
