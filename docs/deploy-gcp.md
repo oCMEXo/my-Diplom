@@ -21,6 +21,11 @@ Deployed on 5 November 2026: **https://35-228-155-63.sslip.io**, project
 | VM `collab` | e2-medium (2 vCPU, 4 GB), Debian 12, 30 GB pd-balanced disk, zone `europe-north1-a` (Finland, EU) |
 | Static IP `collab-ip` | so the site address does not change after a restart |
 | Firewall rule `collab-web` | incoming TCP 80, 443 and UDP 443 for machines tagged `collab-web` |
+| Bucket `<project-id>-collab-backups` | Cloud Storage, database backups, deleted after 30 days |
+| Secrets `collab-*` | Secret Manager: database password, two JWT keys, the run access code |
+| Service account `collab-vm` | the VM's identity; may only use the bucket and the four secrets |
+
+All resources, the firewall and the architecture are in [docs/cloud](cloud/README.md).
 
 ## Once: project and machine
 
@@ -39,6 +44,15 @@ gcloud compute instances create collab --zone=europe-north1-a --machine-type=e2-
 
 `infra/gcp/vm-setup.sh` installs Docker, adds 2 GB of swap and pulls the sandbox images.
 
+Then the managed services:
+
+```bash
+node infra/gcp/cloud-setup.mjs
+```
+
+It creates the backup bucket, the secrets and the `collab-vm` service account, moves the VM to that
+account (the VM restarts once) and deletes the default rule that opens RDP. It is safe to run again.
+
 ## Every update
 
 ```bash
@@ -51,8 +65,9 @@ cannot find the path specified").
 
 The script builds the site on this computer, packs the committed code (`git archive HEAD`), copies both
 archives to the machine and runs `infra/gcp/remote-deploy.sh` there: building the images, migrations,
-restart. On the first run the machine gets `/opt/collab/.env` with a random database password, JWT keys
-and an access code. The script saves the access code in `infra/gcp/.state/run-access-code.txt` (outside
+restart. The secrets come from Secret Manager; on the first run the script makes random ones and stores
+them there. They are written to `/opt/collab/.env` (readable only by root) and reach the services as
+environment variables. The script saves the access code in `infra/gcp/.state/run-access-code.txt` (outside
 git).
 
 ## Maintenance
@@ -100,8 +115,13 @@ sudo docker compose -f infra/gcp/docker-compose.yml exec backup ls -l /backups
 sudo docker compose -f infra/gcp/docker-compose.yml exec backup pg_restore --clean --if-exists --no-owner -d collab /backups/collab-2026-11-15.dump
 ```
 
-The dumps are on the VM's disk, so they protect against mistakes and bad migrations, not against losing
-the disk. For that, add a snapshot schedule for the disk in Google Cloud.
+The `backup-upload` service copies the dumps to the Cloud Storage bucket every hour, and the bucket keeps
+them 30 days, so the backups survive even if the VM's disk is lost:
+
+```bash
+gcloud storage ls gs://<project-id>-collab-backups/backups/
+gcloud storage cp gs://<project-id>-collab-backups/backups/collab-2026-12-03.dump .
+```
 
 ## Watching the site
 
