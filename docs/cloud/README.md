@@ -146,7 +146,7 @@ Updates are only `node infra/gcp/deploy.mjs`.
 the deploy runs the new database migrations:
 
 ```bash
-gcloud compute ssh collab --zone=europe-north1-a --command "cd /opt/collab/src && sudo docker compose -f infra/gcp/docker-compose.yml exec -T postgres pg_dump -U collab -Fc collab | sudo tee /root/before-deploy.dump > /dev/null"
+gcloud compute ssh collab --zone=europe-north1-a --command "sudo sh -c 'cd /opt/collab/src && docker compose -f infra/gcp/docker-compose.yml exec -T postgres pg_dump -U collab -Fc collab > /root/before-deploy.dump && ls -lh /root/before-deploy.dump'"
 ```
 
 ## Secrets: what to keep in mind
