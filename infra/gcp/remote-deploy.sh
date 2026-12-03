@@ -81,5 +81,6 @@ compose build
 compose up -d postgres redis
 compose run --rm migrate
 compose up -d --remove-orphans
+compose up -d --no-deps --force-recreate caddy backup
 docker image prune -f >/dev/null
 compose ps
