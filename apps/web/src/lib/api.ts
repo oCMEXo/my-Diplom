@@ -98,6 +98,10 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   return response.json() as Promise<T>;
 }
 
+export function path(parts: TemplateStringsArray, ...values: (string | number)[]): string {
+  return parts.reduce((result, part, i) => result + part + (i < values.length ? encodeURIComponent(String(values[i])) : ""), "");
+}
+
 export const api = {
   get: <T>(path: string) => request<T>(path),
   post: <T>(path: string, body?: unknown) =>

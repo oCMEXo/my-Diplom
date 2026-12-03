@@ -96,17 +96,21 @@ fails below 70%.
 
 A file without a known extension (say, `script`) used to open as plain text. A small model trained in
 Python with scikit-learn now reads the code and offers "Looks like Python" in the editor; one click sets
-the language. It is a Naive Bayes classifier over code tokens for 11 languages, trained on 17,322 real
-snippets, with 87.6% accuracy on code from packages it never saw. The report (dataset, preprocessing,
+the language. It is a Naive Bayes classifier over code tokens for 11 languages, built on a dataset of 16,766 real
+snippets, with 88.0% accuracy on code from packages it never saw. The report (dataset, preprocessing,
 model, results, how to use it) is in [docs/ml](docs/ml/README.md), the code in [ml](ml).
 
 ```bash
 cd ml
-python -m venv .venv && .venv/Scripts/activate
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python predict.py some_file
 python -m pytest
 ```
+
+The second line is for PowerShell; in Git Bash use `source .venv/Scripts/activate`, on Linux and macOS
+`source .venv/bin/activate`. Python 3.12 is used.
 
 ## API documentation
 
@@ -161,8 +165,9 @@ stack, and where each part is in the code. In short:
 - `pnpm --filter @collab/e2e e2e` runs the end-to-end tests: Playwright opens the app in real browsers,
   often as two people at once. With `E2E_RUNNER=1` and a running runner they also run code.
 
-There are a bit more than 400 tests in total. GitHub Actions runs them on every push, together with lint,
-typecheck and the migrations on an empty database.
+There are about 510 tests: 440 unit and integration tests (Vitest), 54 end-to-end tests (Playwright) and
+15 Python tests for the ML part. GitHub Actions runs them on every push to `main` and every pull request,
+together with lint, typecheck, the API coverage check and the migrations on an empty database.
 
 ## How it is built
 
@@ -201,6 +206,15 @@ So I picked CRDT not for speed but because the architecture is simpler: no serve
 order of edits, and offline work needs no extra logic. The full tables are in
 [bench/results/REPORT.md](bench/results/REPORT.md), and the discussion is in
 [docs/thesis/04-research.md](docs/thesis/04-research.md).
+
+## Cloud
+
+The live site runs in Google Cloud on one Compute Engine VM, with two managed services: Cloud Storage
+keeps the database backups for 30 days, and Secret Manager keeps the database password, JWT keys and the
+run access code. The VM has its own service account with access only to those, and only ports 80 and 443
+are open for the site. The table of requirements, the architecture, all resources, the firewall, deploying
+from scratch and deleting everything afterwards are in [docs/cloud](docs/cloud/README.md); the day-to-day
+commands are in [docs/deploy-gcp.md](docs/deploy-gcp.md).
 
 ## Running it as a service
 

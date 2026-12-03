@@ -4,23 +4,32 @@ import type { EditorController } from "../components/CollabEditor";
 
 export const DEFAULT_SUGGEST_FROM = 0.8;
 const WAIT_MS = 500;
+const RETRY_AFTER_MS = 60_000;
 
-interface LoadedModel {
+export interface LoadedModel {
   model: LanguageModel;
   index: Map<string, number>;
 }
 
 let loading: Promise<LoadedModel> | null = null;
+let failedAt = 0;
 
 export function loadLanguageModel(): Promise<LoadedModel> {
+  if (!loading && Date.now() - failedAt < RETRY_AFTER_MS) return Promise.reject(new Error("language model unavailable"));
   loading ??= fetch(`${import.meta.env.BASE_URL}language-model.json`)
     .then((response) => {
       if (!response.ok) throw new Error(`language model: ${response.status}`);
       return response.json() as Promise<LanguageModel>;
     })
-    .then((model) => ({ model, index: featureIndex(model) }))
+    .then((model) => {
+      if (!Array.isArray(model.languages) || model.logLikelihoods?.length !== model.languages.length) {
+        throw new Error("language model: unexpected format");
+      }
+      return { model, index: featureIndex(model) };
+    })
     .catch((error) => {
       loading = null;
+      failedAt = Date.now();
       throw error;
     });
   return loading;
@@ -39,9 +48,10 @@ export function useLanguageGuess(controller: EditorController | null, enabled: b
     if (!controller || !enabled) return;
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const check = (text: string) => {
+    const check = () => {
       clearTimeout(timer);
       timer = setTimeout(() => {
+        const text = controller.getCode();
         loadLanguageModel()
           .then((model) => {
             if (!cancelled) setGuess(confidentGuess(model, text));
@@ -49,14 +59,14 @@ export function useLanguageGuess(controller: EditorController | null, enabled: b
           .catch(() => undefined);
       }, WAIT_MS);
     };
-    check(controller.getCode());
-    const unsubscribe = controller.subscribe(check);
+    check();
+    const stop = controller.watch(check);
     return () => {
       cancelled = true;
       clearTimeout(timer);
-      unsubscribe();
+      stop();
     };
   }, [controller, enabled]);
 
-  return guess;
+  return enabled ? guess : null;
 }

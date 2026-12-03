@@ -135,8 +135,10 @@ export function ProjectsPage() {
                     </p>
                   </div>
                 </Link>
-                <div className="flex items-center justify-between px-5 pb-4">
-                  <RoleBadge role={project.myRole} />
+                <div className="flex items-center justify-between gap-2 pb-4 pr-5">
+                  <Link to={`/projects/${project.id}`} tabIndex={-1} aria-hidden="true" className="flex flex-1 self-stretch items-center pl-5">
+                    <RoleBadge role={project.myRole} />
+                  </Link>
                   <button
                     onClick={() => setRemoving(project)}
                     aria-label={project.myRole === "owner" ? `Delete project ${project.name}` : `Leave project ${project.name}`}

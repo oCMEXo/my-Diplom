@@ -41,7 +41,7 @@ import { githubSignInEnabled } from "./modules/auth/github-signin.service.js";
 import { closeHealthChecks, readiness } from "./lib/health.js";
 import { clientErrorsRoutes } from "./modules/client-errors/client-errors.routes.js";
 import { transformObject } from "./openapi/document.js";
-import { redocPage } from "./openapi/redoc.js";
+import { REDOC_POLICY, redocPage } from "./openapi/redoc.js";
 
 export interface AppOptions {
   rateLimit?: { perMinute: number; authPerMinute: number };
@@ -88,6 +88,8 @@ export async function buildApp(options: AppOptions = {}) {
 
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
+
+  app.setNotFoundHandler((_request, reply) => reply.code(404).send({ message: "Not found" }));
 
   app.setErrorHandler((error: FastifyError | AppError, request, reply) => {
     if (error instanceof AppError) {
@@ -142,7 +144,10 @@ export async function buildApp(options: AppOptions = {}) {
     transformSpecification: (spec) => ({ ...spec, servers: [{ url: pathPrefix || "/", description: "This server" }] }),
   });
   app.get("/docs/reference", { schema: { hide: true } }, async (_request, reply) =>
-    reply.type("text/html; charset=utf-8").send(redocPage(`${pathPrefix}/docs/json`)),
+    reply
+      .type("text/html; charset=utf-8")
+      .header("Content-Security-Policy", REDOC_POLICY)
+      .send(redocPage(`${pathPrefix}/docs/json`)),
   );
 
   app.get("/health", { schema: { tags: ["health"], response: { 200: healthSchema } } }, async () => ({ status: "ok" as const }));

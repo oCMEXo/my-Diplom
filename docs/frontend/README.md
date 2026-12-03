@@ -52,7 +52,7 @@ and nothing in `components/` calls `fetch` itself.
 
 | Folder | What is in it |
 |---|---|
-| [src/pages](../../apps/web/src/pages) | One file per screen: `LandingPage`, `LoginPage`, `RegisterPage`, `PasswordPages`, `ProjectsPage`, `ProjectPage`, `FileEditorPage`, `JoinPage`, `ClassPage`, `ClassJoinPage`, `PrivacyPage`, `TermsPage` |
+| [src/pages](../../apps/web/src/pages) | One file per screen, for example `LandingPage`, `LoginPage`, `RegisterPage`, `PasswordPages`, `ProjectsPage`, `ProjectPage`, `FileEditorPage`, `JoinPage`, `ClassPage`, `ClassJoinPage`, `PrivacyPage`, `TermsPage` |
 | [src/components/ui](../../apps/web/src/components/ui) | Small building blocks with no business logic: `Button`, `Field`, `Modal`, `Spinner`, `ErrorScreen`, `Avatar`, `Segmented` |
 | [src/components/layout](../../apps/web/src/components/layout) | The frame of the project screen: header, file tree, side panel, menus |
 | [src/components](../../apps/web/src/components) | Feature components: `CollabEditor`, `BoardEditor`, `ChatPanel`, `RunPanel`, `TerminalPanel` and the dialogs |
@@ -153,4 +153,4 @@ main ones for the front end:
 - `teamwork.spec.ts`: "a viewer is offered no invitation and a failed file creation stays in the dialog"
   and "edits made without a connection are merged after it returns"
 
-All tests, lint and typecheck run in GitHub Actions on every push.
+All tests, lint and typecheck run in GitHub Actions on every push to `main` and every pull request.

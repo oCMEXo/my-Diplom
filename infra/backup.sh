@@ -6,7 +6,7 @@ DIR=/backups
 mkdir -p "$DIR"
 
 backup() {
-  file="$DIR/collab-$(date -u +%Y-%m-%d).dump"
+  file="$DIR/collab-$(date -u +%Y-%m-%dT%H%M%SZ).dump"
   if pg_dump --format=custom --no-owner --file="$file.tmp"; then
     mv "$file.tmp" "$file"
     echo "backup: $file ($(du -h "$file" | cut -f1))"

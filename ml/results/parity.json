@@ -1,302 +1,302 @@
 [
  {
-  "text": "path: FilePath | ReadBuffer[bytes],\n    columns: list[str] | None = None,\n    dtype_backend: DtypeBackend | lib.NoDefault = lib.no_default,\n    filesystem: pyarrow.fs.FileSystem | fsspec.spec.AbstractFileSystem | None = None,\n    **kwargs: Any,\n) -> DataFrame:\n    \"\"\"\n    Load an ORC object from the file path, returning a DataFrame.\n\n    This method reads an ORC (Optimized Row Columnar) file into a pandas\n    DataFrame using the `pyarrow.orc` library. ORC is a columnar storage format\n    that provides efficient compression and fast retrieval for analytical workloads.\n    It allows reading specific columns, handling different filesystem\n    types (such as local storage, cloud storage via fsspec, or pyarrow filesystem),\n    and supports different data type backends, including `numpy_nullable` and `pyarrow`.\n\n    Parameters\n    ----------\n    path : str, path object, or file-like object\n        String, path object (implementing ``os.PathLike[str]``), or file-like\n        object implementing a binary ``read()`` function. The string could be a URL.\n        Valid URL schemes include http, ftp, s3, and file. For file URLs, a host is\n        expected. A local file could be:\n        ``file://localhost/path/to/table.orc``.\n    columns : list, default None\n        If not None, only these columns will be read from the file.\n        Output always follows the ordering of the file and not the columns list.\n        This mirrors the original behaviour of\n        :external+pyarrow:py:meth:`pyarrow.orc.ORCFile.read`.\n    dtype_backend : {'numpy_nullable', 'pyarrow'}\n        Back-end data type applied to the resultant :class:`DataFrame`\n        (still experimental). If not specified, the default behavior\n        is to not use nullable data types. If specified, the behavior\n        is as follows:\n\n        * ``\"numpy_nullable\"``: returns nullable-dtype-backed :class:`DataFrame`\n        * ``\"pyarrow\"``: returns pyarrow-backed nullable\n          :class:`ArrowDtype` :class:`DataFrame`\n\n        .. versionadded:: 2.0",
+  "text": "return start, stop, step\n\n\n# Class providing an __index__ method.  Used for testing slice.indices.\n\nclass MyIndexable(object):\n    def __init__(self, value):\n        self.value = value\n\n    def __index__(self):\n        return self.value\n\n\nclass SliceTest(unittest.TestCase):\n\n    def test_constructor(self):\n        self.assertRaises(TypeError, slice)\n        self.assertRaises(TypeError, slice, 1, 2, 3, 4)\n\n    def test_repr(self):\n        self.assertEqual(repr(slice(1, 2, 3)), \"slice(1, 2, 3)\")\n\n    def test_hash(self):\n        self.assertEqual(hash(slice(5)), slice(5).__hash__())\n        self.assertEqual(hash(slice(1, 2)), slice(1, 2).__hash__())\n        self.assertEqual(hash(slice(1, 2, 3)), slice(1, 2, 3).__hash__())",
   "language": "python",
-  "probability": 0.983464
+  "probability": 0.997068
  },
  {
-  "text": "with pd.ExcelFile(\"test1\" + read_ext) as excel:\n            result = excel.engine\n\n        if engine is not None:\n            expected = engine\n        else:\n            expected = expected_defaults[read_ext[1:]]\n        assert result == expected\n\n    def test_excel_passes_na(self, read_ext):\n        with pd.ExcelFile(\"test4\" + read_ext) as excel:\n            parsed = pd.read_excel(\n                excel, sheet_name=\"Sheet1\", keep_default_na=False, na_values=[\"apple\"]\n            )\n        expected = DataFrame(\n            [[\"NA\"], [1], [\"NA\"], [np.nan], [\"rabbit\"]], columns=[\"Test\"]\n        )\n        tm.assert_frame_equal(parsed, expected)\n\n        with pd.ExcelFile(\"test4\" + read_ext) as excel:\n            parsed = pd.read_excel(\n                excel, sheet_name=\"Sheet1\", keep_default_na=True, na_values=[\"apple\"]\n            )\n        expected = DataFrame(\n            [[np.nan], [1], [np.nan], [np.nan], [\"rabbit\"]], columns=[\"Test\"]\n        )\n        tm.assert_frame_equal(parsed, expected)\n\n        # 13967\n        with pd.ExcelFile(\"test5\" + read_ext) as excel:\n            parsed = pd.read_excel(\n                excel, sheet_name=\"Sheet1\", keep_default_na=False, na_values=[\"apple\"]\n            )",
+  "text": "import binascii\n\nimport dns.exception\nimport dns.immutable\nimport dns.rdata\n\n\n@dns.immutable.immutable\nclass EUIBase(dns.rdata.Rdata):\n    \"\"\"EUIxx record\"\"\"\n\n    # see: rfc7043.txt",
   "language": "python",
-  "probability": 0.999997
+  "probability": 0.991881
  },
  {
-  "text": "a = pd.DataFrame().set_flags(allows_duplicate_labels=True).flags\n        b = pd.DataFrame().set_flags(allows_duplicate_labels=False).flags\n\n        assert a == a\n        assert b == b\n        assert a != b\n        assert a != 2\n\n    def test_set(self):\n        df = pd.DataFrame().set_flags(allows_duplicate_labels=True)\n        a = df.flags\n        a.allows_duplicate_labels = False\n        assert a.allows_duplicate_labels is False\n        a[\"allows_duplicate_labels\"] = True\n        assert a.allows_duplicate_labels is True\n\n    def test_repr(self):\n        a = repr(pd.DataFrame({\"A\"}).set_flags(allows_duplicate_labels=True).flags)\n        assert a == \"<Flags(allows_duplicate_labels=True)>\"\n        a = repr(pd.DataFrame({\"A\"}).set_flags(allows_duplicate_labels=False).flags)\n        assert a == \"<Flags(allows_duplicate_labels=False)>\"\n\n    def test_obj_ref(self):\n        df = pd.DataFrame()\n        flags = df.flags\n        del df\n        with pytest.raises(ValueError, match=\"object has been deleted\"):",
+  "text": "This object contains information about a paid media purchase.\n\n    Source: https://core.telegram.org/bots/api#paidmediapurchased\n    \"\"\"\n\n    from_user: User = Field(..., alias=\"from\")\n    \"\"\"User who purchased the media\"\"\"\n    paid_media_payload: str\n    \"\"\"Bot-specified paid media payload\"\"\"\n\n    if TYPE_CHECKING:\n        # DO NOT EDIT MANUALLY!!!\n        # This section was auto-generated via `butcher`\n\n        def __init__(\n            __pydantic__self__,\n            *,",
   "language": "python",
-  "probability": 0.999997
+  "probability": 0.994327
  },
  {
-  "text": "raise ValueError(\"unsupported RSA key length\")\n        return exp_header + exp + pn.n.to_bytes((pn.n.bit_length() + 7) // 8, \"big\")\n\n    @classmethod\n    def from_dnskey(cls, key: DNSKEY) -> \"PublicRSA\":\n        cls._ensure_algorithm_key_combination(key)\n        keyptr = key.key\n        (bytes_,) = struct.unpack(\"!B\", keyptr[0:1])\n        keyptr = keyptr[1:]\n        if bytes_ == 0:\n            (bytes_,) = struct.unpack(\"!H\", keyptr[0:2])\n            keyptr = keyptr[2:]\n        rsa_e = keyptr[0:bytes_]\n        rsa_n = keyptr[bytes_:]\n        return cls(\n            key=rsa.RSAPublicNumbers(\n                int.from_bytes(rsa_e, \"big\"), int.from_bytes(rsa_n, \"big\")\n            ).public_key(default_backend())\n        )\n\n\nclass PrivateRSA(CryptographyPrivateKey):\n    key: rsa.RSAPrivateKey\n    key_cls = rsa.RSAPrivateKey\n    public_cls = PublicRSA\n    default_public_exponent = 65537\n\n    def sign(\n        self,\n        data: bytes,\n        verify: bool = False,\n        deterministic: bool = True,\n    ) -> bytes:\n        \"\"\"Sign using a private key per RFC 3110, section 3.\"\"\"\n        signature = self.key.sign(",
+  "text": "from __future__ import annotations\n\nimport typing\nfrom types import TracebackType",
   "language": "python",
-  "probability": 0.9977
+  "probability": 0.999192
  },
  {
-  "text": "from idlelib import textview as tv\nfrom test.support import requires\nrequires('gui')\n\nimport os\nimport unittest\nfrom tkinter import Tk, TclError, CHAR, NONE, WORD\nfrom tkinter.ttk import Button\nfrom idlelib.idle_test.mock_idle import Func\nfrom idlelib.idle_test.mock_tk import Mbox_func\n\ndef setUpModule():\n    global root\n    root = Tk()\n    root.withdraw()\n\ndef tearDownModule():\n    global root\n    root.update_idletasks()\n    root.destroy()",
+  "text": "def mapping(x):\n            return (1, x[0] * 2)\n\n        out = ndimage.geometric_transform(data, mapping, (2,), order=order)\n        assert_array_almost_equal(out, xp.asarray([5, 7]))\n\n    def test_geometric_transform24(self, order, xp):\n        data = [[1, 2, 3, 4],\n                [5, 6, 7, 8],\n                [9, 10, 11, 12]]\n        data = xp.asarray(data)\n\n        def mapping(x, a, b):\n            return (a, x[0] * b)\n\n        out = ndimage.geometric_transform(\n            data, mapping, (2,), order=order, extra_arguments=(1,),\n            extra_keywords={'b': 2})\n        assert_array_almost_equal(out, xp.asarray([5, 7]))\n\n\n@make_xp_test_case(ndimage.geometric_transform)\nclass TestGeometricTransformExtra:\n\n    def test_geometric_transform_grid_constant_order1(self, xp):",
   "language": "python",
-  "probability": 0.98427
+  "probability": 0.961523
  },
  {
-  "text": "return (x[0] - 1,)\n\n        out = ndimage.geometric_transform(data, mapping, data.shape,\n                                          order=order)\n        assert_array_almost_equal(out, xp.asarray([0, 1, 1, 1], dtype=out.dtype))\n\n    def test_geometric_transform04(self, order, xp):\n        data = xp.asarray([4, 1, 3, 2])\n\n        def mapping(x):",
+  "text": "class InputSchemaTyped(TypedDict, total=False):\n    \"\"\"[JSON schema](https://json-schema.org/draft/2020-12) for this tool's input.\n\n    This defines the shape of the `input` that your tool accepts and that the model will produce.\n    \"\"\"\n\n    type: Required[Literal[\"object\"]]\n\n    properties: Optional[Dict[str, object]]\n\n    required: Optional[SequenceNotStr[str]]\n\n\nset_pydantic_config(InputSchemaTyped, {\"extra\": \"allow\"})\n\nInputSchema: TypeAlias = Union[InputSchemaTyped, Dict[str, object]]\n\n\nclass ToolParam(TypedDict, total=False):\n    input_schema: Required[InputSchema]\n    \"\"\"[JSON schema](https://json-schema.org/draft/2020-12) for this tool's input.",
   "language": "python",
-  "probability": 0.998719
+  "probability": 0.996231
  },
  {
-  "text": "# gives a value equal to the edge value.\n        x = xp.arange(16)\n        kwargs = dict(mode='nearest', order=order, prefilter=prefilter)\n        assert_array_almost_equal(\n            ndimage.shift(x, order // 2 + 1, **kwargs)[0], x[0],\n        )\n        assert_array_almost_equal(\n            ndimage.shift(x, -order // 2 - 1, **kwargs)[-1], x[-1],",
+  "text": "(1, [\"r\", \"g\", \"b\", \"k\"]),\n            (2, [\"r\", \"g\", \"b\", \"k\"]),\n            (3, [\"r\", \"g\", \"b\", \"k\"]),\n            (4, [\"r\", \"g\", \"b\", \"k\"]),\n            (5, [\"r\", \"g\", \"b\", \"k\", \"r\"]),",
   "language": "python",
-  "probability": 0.959799
+  "probability": 0.956068
  },
  {
-  "text": "@pytest.mark.parametrize(\n        \"num_colors, expected\",\n        [\n            (3, [\"red\", \"green\", \"blue\"]),\n            (5, [\"red\", \"green\", \"blue\", \"red\", \"green\"]),\n            (7, [\"red\", \"green\", \"blue\", \"red\", \"green\", \"blue\", \"red\"]),\n            (2, [\"red\", \"green\"]),\n            (1, [\"red\"]),\n        ],\n    )\n    def test_default_colors_named_from_prop_cycle(self, num_colors, expected):\n        mpl_params = {\n            \"axes.prop_cycle\": plt.cycler(color=[\"red\", \"green\", \"blue\"]),\n        }\n        with mpl.rc_context(rc=mpl_params):\n            result = get_standard_colors(num_colors=num_colors)\n            assert result == expected\n\n    @pytest.mark.parametrize(\n        \"num_colors, expected\",\n        [\n            (1, [\"b\"]),\n            (3, [\"b\", \"g\", \"r\"]),\n            (4, [\"b\", \"g\", \"r\", \"y\"]),\n            (5, [\"b\", \"g\", \"r\", \"y\", \"b\"]),\n            (7, [\"b\", \"g\", \"r\", \"y\", \"b\", \"g\", \"r\"]),\n        ],\n    )\n    def test_default_colors_named_from_prop_cycle_string(self, num_colors, expected):",
+  "text": "from .base import TelegramMethod\n\n\nclass GetGameHighScores(TelegramMethod[List[GameHighScore]]):\n    \"\"\"\n    Use this method to get data for high score tables. Will return the score of the specified user and several of their neighbors in a game. Returns an Array of :class:`aiogram.types.game_high_score.GameHighScore` objects.\n\n     This method will currently return scores for the target user, plus two of their closest neighbors on each side. Will also return the top three users if the user and their neighbors are not among them. Please note that this behavior is subject to change.\n\n    Source: https://core.telegram.org/bots/api#getgamehighscores\n    \"\"\"\n\n    __returning__ = List[GameHighScore]\n    __api_method__ = \"getGameHighScores\"\n\n    user_id: int\n    \"\"\"Target user id\"\"\"\n    chat_id: Optional[int] = None\n    \"\"\"Required if *inline_message_id* is not specified. Unique identifier for the target chat\"\"\"\n    message_id: Optional[int] = None\n    \"\"\"Required if *inline_message_id* is not specified. Identifier of the sent message\"\"\"\n    inline_message_id: Optional[str] = None\n    \"\"\"Required if *chat_id* and *message_id* are not specified. Identifier of the inline message\"\"\"\n\n    if TYPE_CHECKING:\n        # DO NOT EDIT MANUALLY!!!\n        # This section was auto-generated via `butcher`\n\n        def __init__(\n            __pydantic__self__,\n            *,\n            user_id: int,\n            chat_id: Optional[int] = None,\n            message_id: Optional[int] = None,\n            inline_message_id: Optional[str] = None,\n            **__pydantic_kwargs: Any,\n        ) -> None:\n            # DO NOT EDIT MANUALLY!!!",
   "language": "python",
-  "probability": 0.998678
+  "probability": 0.99806
  },
  {
-  "text": "# File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.\n\nfrom typing import Union\nfrom typing_extensions import Literal, Annotated, TypeAlias\n\nfrom ..._utils import PropertyInfo\nfrom ..._models import BaseModel\nfrom .beta_managed_agents_always_ask_policy import BetaManagedAgentsAlwaysAskPolicy\nfrom .beta_managed_agents_always_allow_policy import BetaManagedAgentsAlwaysAllowPolicy\n\n__all__ = [\"BetaManagedAgentsAgentToolConfig\", \"PermissionPolicy\"]\n\nPermissionPolicy: TypeAlias = Annotated[\n    Union[BetaManagedAgentsAlwaysAllowPolicy, BetaManagedAgentsAlwaysAskPolicy], PropertyInfo(discriminator=\"type\")\n]\n\n\nclass BetaManagedAgentsAgentToolConfig(BaseModel):\n    \"\"\"Configuration for a specific agent tool.\"\"\"\n\n    enabled: bool\n\n    name: Literal[\"bash\", \"edit\", \"read\", \"write\", \"glob\", \"grep\", \"web_fetch\", \"web_search\"]\n    \"\"\"Built-in agent tool identifier.\"\"\"\n\n    permission_policy: PermissionPolicy\n    \"\"\"Permission policy for tool execution.\"\"\"",
+  "text": "self.assertEqual(operator.itemgetter(0)(range(100, 200)), 100)\n\n    def test_methodcaller(self):\n        operator = self.module\n        self.assertRaises(TypeError, operator.methodcaller)\n        self.assertRaises(TypeError, operator.methodcaller, 12)\n        class A:\n            def foo(self, *args, **kwds):\n                return args[0] + args[1]\n            def bar(self, f=42):\n                return f\n            def baz(*args, **kwds):\n                return kwds['name'], kwds['self']\n        a = A()\n        f = operator.methodcaller('foo')\n        self.assertRaises(IndexError, f, a)\n        f = operator.methodcaller('foo', 1, 2)\n        self.assertEqual(f(a), 3)\n        self.assertRaises(TypeError, f)\n        self.assertRaises(TypeError, f, a, 3)\n        self.assertRaises(TypeError, f, a, spam=3)\n        f = operator.methodcaller('bar')\n        self.assertEqual(f(a), 42)\n        self.assertRaises(TypeError, f, a, a)\n        f = operator.methodcaller('bar', f=5)\n        self.assertEqual(f(a), 5)\n        f = operator.methodcaller('baz', name='spam', self='eggs')\n        self.assertEqual(f(a), ('spam', 'eggs'))\n\n    def test_inplace(self):\n        operator = self.module\n        class C(object):\n            def __iadd__     (self, other): return \"iadd\"\n            def __iand__     (self, other): return \"iand\"",
   "language": "python",
-  "probability": 0.999998
+  "probability": 0.989924
  },
  {
-  "text": "return pfft.c2r(tmp, (axis,), n, forward, norm, None, workers)\n\n\nhfft = functools.partial(c2r, True)\nhfft.__name__ = 'hfft'  # pyrefly:ignore[missing-attribute]\nirfft = functools.partial(c2r, False)\nirfft.__name__ = 'irfft'  # pyrefly:ignore[missing-attribute]\n\n\ndef hfft2(x, s=None, axes=(-2,-1), norm=None, overwrite_x=False, workers=None,\n          *, plan=None):\n    \"\"\"\n    2-D discrete Fourier transform of a Hermitian sequence\n    \"\"\"\n    if plan is not None:\n        raise NotImplementedError('Passing a precomputed plan is not yet '\n                                  'supported by scipy.fft functions')\n    return hfftn(x, s, axes, norm, overwrite_x, workers)\n\n\ndef ihfft2(x, s=None, axes=(-2,-1), norm=None, overwrite_x=False, workers=None,\n           *, plan=None):\n    \"\"\"\n    2-D discrete inverse Fourier transform of a Hermitian sequence\n    \"\"\"\n    if plan is not None:\n        raise NotImplementedError('Passing a precomputed plan is not yet '\n                                  'supported by scipy.fft functions')\n    return ihfftn(x, s, axes, norm, overwrite_x, workers)",
+  "text": "# message that pyodbc uses, so it triggers is_disconnect() as well.\n        if self._connection.closed:\n            raise self.dbapi.ProgrammingError(\n                \"Attempt to use a closed connection.\"",
   "language": "python",
-  "probability": 0.999972
+  "probability": 0.989723
  },
  {
-  "text": "import 'tls';\nimport 'node:net';\nimport 'assert';\nimport 'node:zlib';\n\nconst CSS_LANGS_RE = (\n  // eslint-disable-next-line regexp/no-unused-capturing-group\n  /\\.(css|less|sass|scss|styl|stylus|pcss|postcss|sss)(?:$|\\?)/\n);\nconst isCSSRequest = (request) => CSS_LANGS_RE.test(request);\nclass SplitVendorChunkCache {\n  cache;\n  constructor() {\n    this.cache = /* @__PURE__ */ new Map();\n  }\n  reset() {\n    this.cache = /* @__PURE__ */ new Map();",
-  "language": "typescript",
-  "probability": 0.624808
- },
- {
-  "text": "'use strict';\n\nvar test = require('tape');\n\nif (typeof Symbol === 'function' && typeof Symbol.toStringTag === 'symbol') {\n\ttest('has native Symbol.toStringTag support', function (t) {\n\t\tt.equal(typeof Symbol, 'function');\n\t\tt.equal(typeof Symbol.toStringTag, 'symbol');\n\t\tt.end();\n\t});\n\t// @ts-expect-error CJS has top-level return\n\treturn;\n}\n\nvar hasSymbolToStringTag = require('../../shams');\n\ntest('polyfilled Symbols', function (t) {\n\t/* eslint-disable global-require */\n\tt.equal(hasSymbolToStringTag(), false, 'hasSymbolToStringTag is false before polyfilling');\n\t// @ts-expect-error no types defined\n\trequire('core-js/fn/symbol');\n\t// @ts-expect-error no types defined\n\trequire('core-js/fn/symbol/to-string-tag');\n\n\trequire('../tests')(t);\n\n\tvar hasToStringTagAfter = hasSymbolToStringTag();\n\tt.equal(hasToStringTagAfter, true, 'hasSymbolToStringTag is true after polyfilling');\n\t/* eslint-enable global-require */\n\tt.end();\n});",
+  "text": "function stringify (obj, { EOL = '\\n', finalEOL = true, replacer = null, spaces } = {}) {\n  const EOF = finalEOL ? EOL : ''\n  const str = JSON.stringify(obj, replacer, spaces)\n\n  if (str === undefined) {\n    throw new TypeError(`Converting ${typeof obj} value to JSON is not supported`)\n  }\n\n  return str.replace(/\\n/g, EOL) + EOF\n}\n\nfunction stripBom (content) {\n  // we do this because JSON.parse would convert it to a utf8 string if encoding wasn't specified\n  if (Buffer.isBuffer(content)) content = content.toString('utf8')\n  return content.replace(/^\\uFEFF/, '')\n}\n\nmodule.exports = { stringify, stripBom }",
   "language": "javascript",
-  "probability": 0.990986
+  "probability": 0.723519
  },
  {
-  "text": "* @returns {boolean} Whether or not the given name matches the configured error variable name.\n\t\t */\n\t\tfunction matchesConfiguredErrorName(name) {\n\t\t\tif (isPattern(errorArgument)) {\n\t\t\t\tconst regexp = new RegExp(errorArgument, \"u\");\n\n\t\t\t\treturn regexp.test(name);\n\t\t\t}\n\t\t\treturn name === errorArgument;\n\t\t}\n\n\t\t/**\n\t\t * Get the parameters of a given function scope.\n\t\t * @param {Object} scope The function scope.\n\t\t * @returns {Array} All parameters of the given scope.\n\t\t */\n\t\tfunction getParameters(scope) {\n\t\t\treturn scope.variables.filter(\n\t\t\t\tvariable =>\n\t\t\t\t\tvariable.defs[0] && variable.defs[0].type === \"Parameter\",\n\t\t\t);\n\t\t}",
+  "text": "*         setTimeout(function() {\n *             callback(null, 'one');\n *         }, 200);\n *     },\n *     function(callback) {\n *         // do some more stuff but error ...\n *         callback(new Error('bad stuff happened'));\n *     },\n *     function(callback) {\n *         setTimeout(function() {\n *             callback(null, 'two');\n *         }, 100);\n *     }\n * ];\n *\n * async.parallel(async.reflectAll(tasks),\n * // optional callback\n * function(err, results) {\n *     // values\n *     // results[0].value = 'one'\n *     // results[1].error = Error('bad stuff happened')\n *     // results[2].value = 'two'\n * });\n *\n * // an example using an object instead of an array\n * let tasks = {\n *     one: function(callback) {\n *         setTimeout(function() {",
   "language": "javascript",
-  "probability": 0.780929
+  "probability": 0.58858
  },
  {
-  "text": "}\n    /**\n     * Returns all the collected resource metrics\n     * @returns ResourceMetrics[]\n     */\n    getMetrics() {\n        return this._metrics;\n    }\n    forceFlush() {\n        return Promise.resolve();\n    }\n    reset() {\n        this._metrics = [];",
-  "language": "typescript",
-  "probability": 0.431541
- },
- {
-  "text": "if (arguments.length < 1) {\n        throw new globalObject.TypeError(\n          `Failed to execute 'setPosition' on 'Selection': 1 argument required, but only ${arguments.length} present.`\n        );\n      }\n      const args = [];\n      {\n        let curArg = arguments[0];\n        if (curArg === null || curArg === undefined) {\n          curArg = null;\n        } else {\n          curArg = Node.convert(globalObject, curArg, {\n            context: \"Failed to execute 'setPosition' on 'Selection': parameter 1\"\n          });\n        }\n        args.push(curArg);\n      }\n      {\n        let curArg = arguments[1];\n        if (curArg !== undefined) {\n          curArg = conversions[\"unsigned long\"](curArg, {",
+  "text": "let Declaration = require('../declaration')\n\nclass TextEmphasisPosition extends Declaration {\n  set(decl, prefix) {\n    if (prefix === '-webkit-') {\n      decl.value = decl.value.replace(/\\s*(right|left)\\s*/i, '')\n    }\n    return super.set(decl, prefix)\n  }\n}\n\nTextEmphasisPosition.names = ['text-emphasis-position']\n\nmodule.exports = TextEmphasisPosition",
   "language": "javascript",
-  "probability": 0.708126
+  "probability": 0.860252
  },
  {
-  "text": "\"alternate\"\n    ],\n    ContinueStatement: [\n        \"label\"\n    ],\n    DebuggerStatement: [],\n    DoWhileStatement: [\n        \"body\",\n        \"test\"\n    ],\n    EmptyStatement: [],\n    ExperimentalRestProperty: [\n        \"argument\"\n    ],\n    ExperimentalSpreadProperty: [\n        \"argument\"\n    ],\n    ExportAllDeclaration: [\n        \"exported\",\n        \"source\"\n    ],\n    ExportDefaultDeclaration: [\n        \"declaration\"\n    ],\n    ExportNamedDeclaration: [\n        \"declaration\",\n        \"specifiers\",\n        \"source\"\n    ],\n    ExportSpecifier: [\n        \"exported\",\n        \"local\"\n    ],",
-  "language": "json",
-  "probability": 0.895269
- },
- {
-  "text": "}\n        return this._aggregator.toMetricData(instrumentDescriptor, aggregationTemporality, accumulationRecords, \n        /* endTime */ collectionTime);\n    }\n    _stashAccumulations(currentAccumulation) {\n        const registeredCollectors = this._unreportedAccumulations.keys();\n        for (const collector of registeredCollectors) {\n            let stash = this._unreportedAccumulations.get(collector);\n            if (stash === undefined) {\n                stash = [];\n                this._unreportedAccumulations.set(collector, stash);\n            }\n            stash.push(currentAccumulation);\n        }\n    }\n    _getMergedUnreportedAccumulations(collector) {\n        let result = new AttributeHashMap();\n        const unreportedList = this._unreportedAccumulations.get(collector);\n        this._unreportedAccumulations.set(collector, []);\n        if (unreportedList === undefined) {\n            return result;\n        }\n        for (const it of unreportedList) {\n            result = TemporalMetricProcessor.merge(result, it, this._aggregator);\n        }\n        return result;\n    }\n    static merge(last, current, aggregator) {\n        const result = last;\n        const iterator = current.entries();\n        let next = iterator.next();\n        while (next.done !== true) {\n            const [key, record, hash] = next.value;\n            if (last.has(key, hash)) {\n                const lastAccumulation = last.get(key, hash);\n                // last.has() returned true, lastAccumulation is present.\n                const accumulation = aggregator.merge(lastAccumulation, record);\n                result.set(key, accumulation, hash);\n            }",
+  "text": "var o2 = {};\n\t\tchannel.set(o2, 17);\n\t\tst.equal(channel.get(o), Infinity, 'o is not modified');\n\t\tst.equal(channel.get(o2), 17, 'o2 is set');\n\n\t\tchannel.set(o, 14);\n\t\tst.equal(channel.get(o), 14, 'o is modified');\n\t\tst.equal(channel.get(o2), 17, 'o2 is not modified');\n\n\t\tst.end();\n\t});\n\n\tt.test('delete', function (st) {\n\t\tvar channel = getSideChannel();",
   "language": "javascript",
-  "probability": 0.614744
+  "probability": 0.898645
  },
  {
-  "text": "* @param {string} value\n *   An attribute-like or property-like name.\n * @returns {string}\n *   Value that can be used to look up the properly cased property on a\n *   `Schema`.",
+  "text": "case \"%i\": {\n        const value = args[i++];\n        if (typeof value === \"bigint\") {\n          return `${value.toString()}n`;\n        }\n        return Number.parseInt(String(value)).toString();\n      }\n      case \"%f\":\n        return Number.parseFloat(String(args[i++])).toString();\n      case \"%o\":\n        return inspect(args[i++], { showHidden: true, showProxy: true });\n      case \"%O\":\n        return inspect(args[i++]);\n      case \"%c\": {",
   "language": "javascript",
-  "probability": 0.599917
+  "probability": 0.80404
  },
  {
-  "text": "/** @type {NodeJS.ErrnoException} */\n    const error = new TypeError(\n      'File URL host must be \"localhost\" or empty on darwin'\n    )\n    error.code = 'ERR_INVALID_FILE_URL_HOST'\n    throw error\n  }\n\n  const pathname = url.pathname\n  let index = -1\n\n  while (++index < pathname.length) {\n    if (",
+  "text": "if (mod && mod.__esModule) return mod;\n    var result = {};\n    if (mod != null) for (var k in mod) if (k !== \"default\" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);\n    __setModuleDefault(result, mod);\n    return result;\n};\nObject.defineProperty(exports, \"__esModule\", { value: true });\nexports.default = default_1;\nconst util = __importStar(require(\"../core/util.cjs\"));",
   "language": "javascript",
-  "probability": 0.58807
+  "probability": 0.947428
  },
  {
-  "text": "const MINIMUM_COLS = 2;\nconst MINIMUM_ROWS = 1;\n\nexport class FitAddon implements ITerminalAddon , IFitApi {\n  private _terminal: Terminal | undefined;\n\n  public activate(terminal: Terminal): void {\n    this._terminal = terminal;\n  }\n\n  public dispose(): void {}\n\n  public fit(): void {\n    const dims = this.proposeDimensions();\n    if (!dims || !this._terminal || isNaN(dims.cols) || isNaN(dims.rows)) {\n      return;\n    }\n\n    // TODO: Remove reliance on private API\n    const core = (this._terminal as any)._core;",
+  "text": "// searching for \"do<span>lor sit</span> amet\"\n    index = txt.indexOf('dolor');\n    // don't include span tags when determining length\n    ranges.push({ start: index, length: 14 });\n\n    // searching for \"amet.\\n    </p><p>\\n        Testing\"\n    index = txt.lastIndexOf('amet');\n    ranges.push({\n      start: index,\n      length: txt.indexOf(' 1234') - index\n    });\n\n    new Mark($ctx[0]).markRanges(ranges, {\n      'each': function(node, range) {\n        $(node).attr('data-range-start', range.start);\n      },\n      'done': done\n    });\n  });\n\n  it('should properly mark ranges across elements', function() {\n    var match1 = $ctx.find(\n        'mark[data-range-start=' + ranges[0].start + ']'\n      ).text(),\n      match2 = $ctx.find(",
+  "language": "javascript",
+  "probability": 0.634279
+ },
+ {
+  "text": "console.warn(warning);\n      }\n      let [text, options] = queryArgs;\n      text = typeof text === 'string' ? `'${text}'` : text;\n      options = options ? `, { ${Object.entries(options).map(([k, v]) => `${k}: ${v}`).join(', ')} }` : '';\n      return `${queryMethod}(${text}${options})`;\n    }\n  };\n}\nfunction canSuggest(currentMethod, requestedMethod, data) {\n  return data && (!requestedMethod || requestedMethod.toLowerCase() === currentMethod.toLowerCase());\n}\nfunction getSuggestedQuery(element, variant = 'get', method) {\n  // don't create suggestions for script and style elements\n  if (element.matches((0, _config.getConfig)().defaultIgnore)) {\n    return undefined;\n  }\n\n  //We prefer to suggest something else if the role is generic\n  const role = element.getAttribute('role') ?? (0, _roleHelpers.getImplicitAriaRoles)(element)?.[0];\n  if (role !== 'generic' && canSuggest('Role', method, role)) {\n    return makeSuggestion('Role', element, role, {\n      variant,\n      name: (0, _domAccessibilityApi.computeAccessibleName)(element, {\n        computedStyleSupportsPseudoElements: (0, _config.getConfig)().computedStyleSupportsPseudoElements\n      })\n    });\n  }\n  const labelText = (0, _labelHelpers.getLabels)(document, element).map(label => label.content).join(' ');\n  if (canSuggest('LabelText', method, labelText)) {\n    return makeSuggestion('LabelText', element, labelText, {\n      variant\n    });\n  }\n  const placeholderText = element.getAttribute('placeholder');\n  if (canSuggest('PlaceholderText', method, placeholderText)) {",
+  "language": "javascript",
+  "probability": 0.683426
+ },
+ {
+  "text": "const compareItemIDs = (a, b) => a === b || (a !== null && b != null && Y.compareIDs(a.id, b.id));\n\n/**\n * @param {import('../src/internals.js').StructStore} ss1\n * @param {import('../src/internals.js').StructStore} ss2\n */\nconst compareStructStores = (ss1, ss2) => {\n  t.assert(ss1.clients.size === ss2.clients.size);\n  for (const [client, structs1] of ss1.clients) {\n    const structs2 = /** @type {Array<Y.AbstractStruct>} */ (ss2.clients.get(client));\n    t.assert(structs2 !== undefined && structs1.length === structs2.length);\n    for (let i = 0; i < structs1.length; i++) {\n      const s1 = structs1[i];\n      const s2 = structs2[i];\n      // checks for abstract struct\n      if (\n        s1.constructor !== s2.constructor ||\n        !Y.compareIDs(s1.id, s2.id) ||\n        s1.deleted !== s2.deleted ||\n        // @ts-ignore\n        s1.length !== s2.length\n      ) {\n        t.fail('Structs dont match');\n      }\n      if (s1 instanceof Y.Item) {\n        if (\n          !(s2 instanceof Y.Item) ||\n          !((s1.left === null && s2.left === null) || (s1.left !== null && s2.left !== null && Y.compareIDs(s1.left.lastId, s2.left.lastId))) ||\n          !compareItemIDs(s1.right, s2.right) ||\n          !Y.compareIDs(s1.origin, s2.origin) ||\n          !Y.compareIDs(s1.rightOrigin, s2.rightOrigin) ||\n          s1.parentSub !== s2.parentSub\n        ) {\n          return t.fail('Items dont match')\n        }\n        // make sure that items are connected correctly\n        t.assert(s1.left === null || s1.left.right === s1);\n        t.assert(s1.right === null || s1.right.left === s1);\n        t.assert(s2.left === null || s2.left.right === s2);\n        t.assert(s2.right === null || s2.right.left === s2);",
+  "language": "javascript",
+  "probability": 0.859631
+ },
+ {
+  "text": "const AuthorizationCode: NodeType = {\n  properties: {\n    refreshUrl: { type: 'string' },\n    authorizationUrl: { type: 'string' },\n    availableScopes: { type: 'object', additionalProperties: { type: 'string' } },\n    tokenUrl: { type: 'string' },\n  },\n  required: ['authorizationUrl', 'tokenUrl', 'availableScopes'],\n};\n\nconst SecurityScheme: NodeType = {\n  properties: {\n    type: {\n      enum: [\n        'userPassword',\n        'apiKey',\n        'X509',\n        'symmetricEncryption',\n        'asymmetricEncryption',\n        'httpApiKey',\n        'http',",
+  "language": "javascript",
+  "probability": 0.536464
+ },
+ {
+  "text": "if (!this.document) {\n      throw new Error('direct connection closed')\n    }\n\n    transaction(this.document)\n\n    await this.instance.storeDocumentHooks(this.document, {\n      clientsCount: this.document.getConnectionsCount(),\n      context: this.context,\n      document: this.document,\n      documentName: this.document.name,",
+  "language": "javascript",
+  "probability": 0.772641
+ },
+ {
+  "text": "...props\n}: PersistQueryClientProviderProps): React.JSX.Element => {\n  const [isRestoring, setIsRestoring] = React.useState(true)\n  const optionsRef = React.useRef({ persistOptions, onSuccess, onError })\n  const didRestoreRef = React.useRef(false)\n\n  React.useEffect(() => {\n    optionsRef.current = { persistOptions, onSuccess, onError }\n  })\n\n  React.useEffect(() => {\n    const options = {\n      ...optionsRef.current.persistOptions,",
   "language": "typescript",
-  "probability": 0.930449
+  "probability": 0.553802
  },
  {
-  "text": "message: 'message'\n})\n\nexpect(WarnInstance.code).type.toBe<string>()\nexpect(WarnInstance.message).type.toBe<string>()\nexpect(WarnInstance.name).type.toBe<string>()\nexpect(WarnInstance.emitted).type.toBe<boolean>()\nexpect(WarnInstance.unlimited).type.toBe<boolean>()\n\nexpect(WarnInstance()).type.toBe<boolean>()\nexpect(WarnInstance('foo')).type.toBe<boolean>()\nexpect(WarnInstance('foo', 'bar')).type.toBe<boolean>()\n\nconst buildWarnUnlimited = createWarning({\n  name: 'TypeScriptWarning',\n  code: 'CODE',\n  message: 'message',\n  unlimited: true\n})\n\nexpect(buildWarnUnlimited.unlimited).type.toBe<boolean>()",
-  "language": "typescript",
-  "probability": 0.999972
- },
- {
-  "text": "expect(proxyaddr(req, (_addr, i) => i < 1)).type.toBe<string>()\n\n  expect(proxyaddr(req, '127.0.0.1')).type.toBe<string>()\n  expect(proxyaddr(req, ['127.0.0.0/8', '10.0.0.0/8'])).type.toBe<string>()\n  expect(\n    proxyaddr(req, ['127.0.0.0/255.0.0.0', '192.168.0.0/255.255.0.0'])\n  ).type.toBe<string>()\n\n  expect(proxyaddr(req, '::1')).type.toBe<string>()\n  expect(proxyaddr(req, ['::1/128', 'fe80::/10'])).type.toBe<string>()\n\n  expect(proxyaddr(req, 'loopback')).type.toBe<string>()\n  expect(\n    proxyaddr(req, ['loopback', 'fc00:ac:1ab5:fff::1/64'])\n  ).type.toBe<string>()\n\n  expect(proxyaddr.all(req)).type.toBe<string[]>()\n  expect(proxyaddr.all(req, 'loopback')).type.toBe<string[]>()\n\n  proxyaddr.compile(['localhost'])",
-  "language": "typescript",
-  "probability": 0.999312
- },
- {
-  "text": "reason:string\n  name:string\n  mark:Mark\n  isWarning:boolean\n\n  private static CLASS_IDENTIFIER = \"yaml-ast-parser.YAMLException\";\n\n  public static isInstance(instance : any) : instance is YAMLException {",
-  "language": "typescript",
-  "probability": 0.950092
- },
- {
-  "text": "*\n * You should have received a copy of the GNU General Public License version\n * 2 along with this work; if not, write to the Free Software Foundation,\n * Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.\n *\n * Please contact Oracle, 500 Oracle Parkway, Redwood Shores, CA 94065 USA\n * or visit www.oracle.com if you need additional information or have any\n * questions.\n */\npackage java.io;\n\n/**\n * Base class for character conversion exceptions.\n *\n * @author      Asmus Freytag\n * @since       1.1\n */\npublic class CharConversionException\n    extends java.io.IOException\n{\n    @java.io.Serial\n    private static final long serialVersionUID = -8680016352018427031L;\n\n    /**\n     * This provides no detailed message.\n     */\n    public CharConversionException() {",
+  "text": "* or visit www.oracle.com if you need additional information or have any\n * questions.\n */\n\npackage java.io;\n\n/**\n * Signals that an I/O operation has been interrupted. An\n * {@code InterruptedIOException} is thrown to indicate that an\n * input or output transfer has been terminated because the thread\n * performing it was interrupted. The field {@link #bytesTransferred}\n * indicates how many bytes were successfully transferred before\n * the interruption occurred.\n *\n * @see     java.io.InputStream\n * @see     java.io.OutputStream\n * @see     java.lang.Thread#interrupt()\n * @since   1.0\n */\npublic class InterruptedIOException extends IOException {\n    @java.io.Serial\n    private static final long serialVersionUID = 4020568460727500567L;\n\n    /**\n     * Constructs an {@code InterruptedIOException} with\n     * {@code null} as its error detail message.\n     */\n    public InterruptedIOException() {\n        super();\n    }\n\n    /**\n     * Constructs an {@code InterruptedIOException} with the",
   "language": "java",
-  "probability": 1.0
+  "probability": 0.999784
  },
  {
-  "text": "public void push(E e) {\n            rdeque.push(e);\n        }\n\n        public E pollLast() {\n            return rdeque.pollLast();\n        }\n\n        public E pollFirst() {\n            return rdeque.pollFirst();\n        }\n\n        public E peekLast() {\n            return rdeque.peekLast();\n        }\n\n        public E peekFirst() {\n            return rdeque.peekFirst();\n        }\n\n        public boolean offerLast(E e) {\n            return rdeque.offerLast(e);\n        }",
+  "text": "*\n     * @see ClassLoader#getDefinedPackage\n     */\n    @CallerSensitive\n    @Deprecated(since=\"9\")\n    public static Package getPackage(String name) {\n        ClassLoader l = ClassLoader.getClassLoader(Reflection.getCallerClass());\n        return l != null ? l.getPackage(name) : BootLoader.getDefinedPackage(name);\n    }\n\n    /**\n     * Returns all of the {@code Package}s defined by the caller's class loader\n     * and its ancestors.  The returned array may contain more than one\n     * {@code Package} object of the same package name, each defined by\n     * a different class loader in the class loader hierarchy.\n     * <p>\n     * Calling this method is equivalent to calling {@link ClassLoader#getPackages}\n     * on a {@code ClassLoader} instance which is the caller's class loader.\n     *\n     * @return  The array of {@code Package} objects defined by this\n     *          class loader and its ancestors\n     *\n     * @see ClassLoader#getDefinedPackages\n     */\n    @CallerSensitive\n    public static Package[] getPackages() {\n        ClassLoader cl = ClassLoader.getClassLoader(Reflection.getCallerClass());\n        return cl != null ? cl.getPackages() : BootLoader.packages().toArray(Package[]::new);\n    }\n\n    /**\n     * Return the hash code computed from the package name.",
   "language": "java",
-  "probability": 0.56106
+  "probability": 0.923872
  },
  {
-  "text": "length,\n                                        length,\n                                        index + offset, segment);\n    }\n\n    public LongBuffer duplicate() {\n        return new HeapLongBuffer(hb,\n                                        this.markValue(),\n                                        this.position(),\n                                        this.limit(),\n                                        this.capacity(),\n                                        offset, segment);\n    }\n\n    public LongBuffer asReadOnlyBuffer() {\n\n        return new HeapLongBufferR(hb,\n                                     this.markValue(),\n                                     this.position(),\n                                     this.limit(),\n                                     this.capacity(),\n                                     offset, segment);\n\n\n\n    }\n\n\n\n    protected int ix(int i) {\n        return i + offset;\n    }",
+  "text": "* Constructs an {@code IOException} with the specified detail message\n     * and cause.\n     *\n     * <p> Note that the detail message associated with {@code cause} is\n     * <i>not</i> automatically incorporated into this exception's detail\n     * message.\n     *\n     * @param message\n     *        The detail message (which is saved for later retrieval\n     *        by the {@link #getMessage()} method)\n     *\n     * @param cause\n     *        The cause (which is saved for later retrieval by the\n     *        {@link #getCause()} method).  (A null value is permitted,\n     *        and indicates that the cause is nonexistent or unknown.)\n     *\n     * @since 1.6\n     */\n    public IOException(String message, Throwable cause) {\n        super(message, cause);\n    }\n\n    /**\n     * Constructs an {@code IOException} with the specified cause and a\n     * detail message of {@code (cause==null ? null : cause.toString())}\n     * (which typically contains the class and detail message of {@code cause}).\n     * This constructor is useful for IO exceptions that are little more\n     * than wrappers for other throwables.\n     *\n     * @param cause\n     *        The cause (which is saved for later retrieval by the\n     *        {@link #getCause()} method).  (A null value is permitted,\n     *        and indicates that the cause is nonexistent or unknown.)\n     *\n     * @since 1.6\n     */\n    public IOException(Throwable cause) {\n        super(cause);\n    }",
   "language": "java",
-  "probability": 0.857395
+  "probability": 0.99558
  },
  {
-  "text": "* type is defined by the {@code Number} implementation in question.\n *\n * For platform classes, the conversion is often analogous to a\n * narrowing primitive conversion or a widening primitive conversion\n * as defined in <cite>The Java Language Specification</cite>\n * for converting between primitive types.  Therefore, conversions may\n * lose information about the overall magnitude of a numeric value, may\n * lose precision, and may even return a result of a different sign\n * than the input.",
+  "text": "@Override\n            public long transferTo(OutputStream out) throws IOException {\n                Objects.requireNonNull(out);\n                ensureOpen();\n                return 0L;\n            }\n\n            @Override\n            public void close() throws IOException {\n                closed = true;\n            }\n        };\n    }\n\n    /**\n     * Reads the next byte of data from the input stream. The value byte is\n     * returned as an {@code int} in the range {@code 0} to\n     * {@code 255}. If no byte is available because the end of the stream\n     * has been reached, the value {@code -1} is returned. This method\n     * blocks until input data is available, the end of the stream is detected,\n     * or an exception is thrown.\n     *\n     * @return     the next byte of data, or {@code -1} if the end of the",
   "language": "java",
-  "probability": 0.947988
+  "probability": 0.993046
  },
  {
-  "text": "* @param      len   {@inheritDoc}\n     * @return     {@inheritDoc}\n     */\n    @Override\n    @SuppressWarnings(\"deprecation\")\n    public synchronized int read(byte[] b, int off, int len) {\n        if (b == null) {\n            throw new NullPointerException();\n        } else if ((off < 0) || (off > b.length) || (len < 0) ||\n                   ((off + len) > b.length) || ((off + len) < 0)) {\n            throw new IndexOutOfBoundsException();\n        }\n        if (pos >= count) {\n            return -1;\n        }\n\n        int avail = count - pos;\n        if (len > avail) {\n            len = avail;\n        }\n        if (len <= 0) {\n            return 0;\n        }\n        buffer.getBytes(pos, pos + len, b, off);\n        pos += len;\n        return len;\n    }\n\n    /**\n     * Skips {@code n} bytes of input from this input stream. Fewer\n     * bytes might be skipped if the end of the input stream is reached.\n     *\n     * @param      n   {@inheritDoc}\n     * @return     the actual number of bytes skipped.\n     */\n    @Override\n    public synchronized long skip(long n) {\n        if (n < 0) {\n            return 0;\n        }",
+  "text": "return this;\n\n\n\n    }\n\n    public IntBuffer put(int index, IntBuffer src, int offset, int length) {\n\n        checkSession();\n        super.put(index, src, offset, length);\n        return this;\n\n\n\n    }\n\n    public IntBuffer put(int index, int[] src, int offset, int length) {\n\n        checkSession();\n        Objects.checkFromIndexSize(index, length, limit());\n        Objects.checkFromIndexSize(offset, length, src.length);\n        System.arraycopy(src, offset, hb, ix(index), length);\n        return this;\n\n\n\n    }",
   "language": "java",
-  "probability": 0.965086
+  "probability": 0.886463
  },
  {
-  "text": "/* other API */\n\n/* Length of array of slotdef pointers used to store slots with the\n   same __name__.  There should be at most MAX_EQUIV-1 slotdef entries with\n   the same __name__, for any __name__. Since that's a static property, it is\n   appropriate to declare fixed-size arrays for this. */\n#define MAX_EQUIV 10\n\ntypedef struct wrapperbase pytype_slotdef;\n\n\nstatic inline PyObject **\n_PyStaticType_GET_WEAKREFS_LISTPTR(static_builtin_state *state)\n{\n    assert(state != NULL);\n    return &state->tp_weaklist;\n}\n\n/* Like PyType_GetModuleState, but skips verification\n * that type is a heap type with an associated module */\nstatic inline void *\n_PyType_GetModuleState(PyTypeObject *type)\n{\n    assert(PyType_Check(type));\n    assert(type->tp_flags & Py_TPFLAGS_HEAPTYPE);",
+  "text": "* This code is free software; you can redistribute it and/or modify it\n * under the terms of the GNU General Public License version 2 only, as\n * published by the Free Software Foundation.  Oracle designates this\n * particular file as subject to the \"Classpath\" exception as provided\n * by Oracle in the LICENSE file that accompanied this code.\n *\n * This code is distributed in the hope that it will be useful, but WITHOUT\n * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or\n * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License\n * version 2 for more details (a copy is included in the LICENSE file that\n * accompanied this code).\n *\n * You should have received a copy of the GNU General Public License version\n * 2 along with this work; if not, write to the Free Software Foundation,\n * Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.\n *\n * Please contact Oracle, 500 Oracle Parkway, Redwood Shores, CA 94065 USA\n * or visit www.oracle.com if you need additional information or have any\n * questions.\n */\n\npackage java.io;\n\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Member;\nimport java.lang.reflect.Method;\nimport java.lang.reflect.Proxy;\nimport java.util.Arrays;",
+  "language": "java",
+  "probability": 0.999944
+ },
+ {
+  "text": "} PyMemAllocatorDomain;\n\ntypedef enum {\n    PYMEM_ALLOCATOR_NOT_SET = 0,\n    PYMEM_ALLOCATOR_DEFAULT = 1,",
   "language": "c",
-  "probability": 0.966202
+  "probability": 0.397946
  },
  {
-  "text": "{&(runtime).allocators.debug.raw, _PyMem_DebugRawMalloc, _PyMem_DebugRawCalloc, _PyMem_DebugRawRealloc, _PyMem_DebugRawFree}\n#define PYDBGMEM_ALLOC(runtime) \\\n    {&(runtime).allocators.debug.mem, _PyMem_DebugMalloc, _PyMem_DebugCalloc, _PyMem_DebugRealloc, _PyMem_DebugFree}\n#define PYDBGOBJ_ALLOC(runtime) \\\n    {&(runtime).allocators.debug.obj, _PyMem_DebugMalloc, _PyMem_DebugCalloc, _PyMem_DebugRealloc, _PyMem_DebugFree}\n\nextern void * _PyMem_ArenaAlloc(void *, size_t);\nextern void _PyMem_ArenaFree(void *, void *, size_t);\n\n#ifdef Py_DEBUG\n# define _pymem_allocators_standard_INIT(runtime) \\\n    { \\\n        PYDBGRAW_ALLOC(runtime), \\\n        PYDBGMEM_ALLOC(runtime), \\\n        PYDBGOBJ_ALLOC(runtime), \\\n    }\n#else\n# define _pymem_allocators_standard_INIT(runtime) \\\n    { \\\n        PYRAW_ALLOC, \\\n        PYMEM_ALLOC, \\",
-  "language": "c",
-  "probability": 0.965337
+  "text": "*   All other registers except CC preserved\n*\n*   FS:[0] = set to EBP on exit - 12 to create new link in the EH chain\n*\n*   Stack frame has been set up as follows:\n*       [EBP+4]     (entry [ESP+8]) callee's return address\n*       [EBP+0]     saved EBP\n*       [EBP-4]     EH record state index, initialized to -1\n*       [EBP-8]     address of EH handler thunk\n*       [EBP-12]    saved FS:[0]\n*       [EBP-16]    saved final ESP return value\n*       [EBP-20]    local GS cookie, XORed with value of EBP on exit\n*       ...\n*       [EBP-12-N]  base of locals allocation",
+  "language": "javascript",
+  "probability": 0.254885
  },
  {
-  "text": "}\n\n    void OnOK() override {\n        deferred.Resolve(\n            Napi::Buffer<uint8_t>::Copy(Env(), hash.data(), hash.size()));\n    }\n\n    void OnError(const Napi::Error &err) override {\n        deferred.Reject(err.Value());\n    }\n\nprivate:\n    using ustring = std::basic_string<uint8_t>;\n\n    Napi::Promise::Deferred deferred;\n    ustring hash = {};\n\n    ustring plain;\n    ustring salt;\n    ustring secret;\n    ustring ad;\n\n    uint32_t hash_length;\n    uint32_t memory_cost;\n    uint32_t time_cost;\n    uint32_t parallelism;\n    uint32_t version;\n\n    argon2_type type;\n};\n\nauto Hash(const Napi::CallbackInfo &info) -> Napi::Value {",
+  "text": "#include <fstream>\n#include <iostream>\n\n#include \"init_locks.hpp\"\n\n#pragma warning(disable : 4074)\n#pragma init_seg(compiler)\nstatic std::_Init_locks initlocks;\n\n_STD_BEGIN\n\n__PURE_APPDOMAIN_GLOBAL static filebuf fin(stdin);\n\n#if defined(_M_CEE_PURE)\n__PURE_APPDOMAIN_GLOBAL extern istream cin(&fin);\n#else // ^^^ defined(_M_CEE_PURE) / !defined(_M_CEE_PURE) vvv\n__PURE_APPDOMAIN_GLOBAL extern _CRTDATA2_IMPORT istream cin(&fin);\n#endif // ^^^ !defined(_M_CEE_PURE) ^^^\n\nstruct _Init_cin { // ensures that cin is initialized\n    __CLR_OR_THIS_CALL _Init_cin() { // initialize cin\n        _Ptr_cin = &cin;\n        cin.tie(_Ptr_cout);\n    }\n};\n\n__PURE_APPDOMAIN_GLOBAL static _Init_cin init_cin;\n\n_STD_END",
   "language": "cpp",
-  "probability": 0.683976
+  "probability": 0.998969
  },
  {
-  "text": "}\n            else\n            {\n                return static_cast<details::_TaskCollection*>(pCollection)->_IsCanceling();\n            }\n        }\n    }\n    return false;\n}\n\n/// <summary>\n///     Returns the ConcRT context associated with the current thread.\n/// </summary>\n/// <returns>\n///     A pointer to the ConcRT context associated with the current thread if it exists.  If one does not exist,\n///     a new context is created.\n/// <returns>\n_Ret_notnull_ Context* Context::CurrentContext()\n{\n    return SchedulerBase::CurrentContext();\n}\n\n/// <summary>\n///     Depending on the argument, causes the scheduler to add an extra virtual processor for the\n///     duration of a block of code or remove a previously added one.\n///\n///         Oversubscribe(true);\n///         /* some slow kernel or I/O code, etc.*/\n///         Oversubscribe(false);\n///\n///     An extra virtual processor is allocated on the current hardware thread between the two calls\n///     to Oversubscribe. If additional idle virtual processors are available, the virtual processor is created\n///     and made available, but if no available virtual processors exist, the virtual processor is kicked into\n///     action with an internal context that searches for work.\n///     Calls to Oversubscribe(TRUE) must be matched with calls to Oversubscribe(FALSE) -> calls can be nested,\n///     but only a maximum of one additional virtual processor is created. The additional vproc, if any, will\n///     be retired after the outermost call to Oversubscribe(FALSE), as soon as the currently executing root\n///     chore on the vproc is completed.\n/// </summary>",
+  "text": "if (pTI && ((pTI->attributes & TI_IsPure)\n#if _EH_RELATIVE_TYPEINFO\n                || !throwImageBase\n#endif // _EH_RELATIVE_TYPEINFO\n                )) {\n        magicNumber = EH_PURE_MAGIC_NUMBER1;\n    }\n\n    // Build the parameters for the EHExceptionRecord:\n    const ULONG_PTR parameters[] = {\n        magicNumber,\n        reinterpret_cast<ULONG_PTR>(pExceptionObject),\n        reinterpret_cast<ULONG_PTR>(pTI),\n#if _EH_RELATIVE_TYPEINFO\n        reinterpret_cast<ULONG_PTR>(throwImageBase),\n#endif // _EH_RELATIVE_TYPEINFO\n    };\n\n    // Hand it off to the OS:\n    RaiseException(EH_EXCEPTION_NUMBER, EXCEPTION_NONCONTINUABLE, _countof(parameters), parameters);\n}",
   "language": "cpp",
-  "probability": 0.99327
+  "probability": 0.942954
  },
  {
-  "text": "//\n// The WinMainCRTStartup() entry point, linked into a client executable that\n// uses WinMain().\n//\n#define _SCRT_STARTUP_WINMAIN\n#include \"exe_common.inl\"\n\n\n\nextern \"C\" DWORD WinMainCRTStartup(LPVOID)",
+  "text": "EHExceptionRecord  *pExcept,         // Information for this exception\n    EHRegistrationNode RN,               // Dynamic information for this frame\n    CONTEXT            *pContext,        // Context info\n    DispatcherContext  *pDC              // More dynamic info for this frame\n) {\n    FuncInfo                *pFuncInfo;\n    EXCEPTION_DISPOSITION   result;\n    EHRegistrationNode      EstablisherFrame = RN;\n\n    _ImageBase = pDC->ImageBase;\n#ifdef _ThrowImageBase\n    _ThrowImageBase = (uintptr_t)pExcept->params.pThrowImageBase;\n#endif\n    pFuncInfo = (FuncInfo*)(_ImageBase +*(PULONG)pDC->HandlerData);\n    result = __InternalCxxFrameHandlerWrapper<RENAME_EH_EXTERN(__FrameHandler3)>(pExcept, &EstablisherFrame, pContext, pDC, pFuncInfo, 0, nullptr, FALSE);\n    return result;\n}\n\n#if _VCRT_BUILD_FH4\nextern \"C\" DECLSPEC_GUARD_SUPPRESS EXCEPTION_DISPOSITION __cdecl RENAME_EH_EXTERN_HYBRID(__CxxFrameHandler4)(\n    EHExceptionRecord  *pExcept,         // Information for this exception\n    EHRegistrationNode RN,               // Dynamic information for this frame\n    CONTEXT            *pContext,        // Context info\n    DispatcherContext  *pDC              // More dynamic info for this frame",
   "language": "cpp",
-  "probability": 0.671292
+  "probability": 0.773483
  },
  {
-  "text": "<html>\n<head>\n    <title> Tests </title>\n    <meta charset=\"utf-8\"/>\n    <link rel=\"stylesheet\" href=\"../node_modules/mocha/mocha.css\" />\n</head>\n<body>\n<div id=\"mocha\"></div>\n<script src=\"../node_modules/mocha/mocha.js\"></script>\n<script src=\"../node_modules/chai/chai.js\"></script>\n<script>\n    mocha.ui('bdd');\n    mocha.reporter('html');\n</script>\n<script src=\"../build/build.js\"></script>\n<script>\n    var pointer = require('json-pointer'),\n        each    = require('manuelstofer-foreach');\n</script>\n<script src=\"test.js\"></script>\n<script>",
+  "text": "/// <summary>\n    ///     Creates a thread proxy factory manager.\n    /// </summary>\n    ThreadProxyFactoryManager::ThreadProxyFactoryManager() :\n        m_pFreeThreadProxyFactory(NULL)\n    {\n        // Allocate a TLS slot to track execution resources in the RM.\n        m_dwExecutionResourceTlsIndex = platform::__TlsAlloc();\n    }\n\n    /// <summary>\n    ///     Destroys a thread proxy factory manager.\n    /// </summary>\n    ThreadProxyFactoryManager::~ThreadProxyFactoryManager()\n    {\n        if (m_pFreeThreadProxyFactory != NULL)\n        {\n            m_pFreeThreadProxyFactory->ShutdownFactory();\n        }\n\n        platform::__TlsFree(m_dwExecutionResourceTlsIndex);\n    }",
+  "language": "cpp",
+  "probability": 0.996871
+ },
+ {
+  "text": "CRT_WARNING_DISABLE_PUSH(22019, \"Silence prefast about overflow/underflow\");\n\n    TlsDtorNode* pnext = nullptr;\n    for (TlsDtorNode* pnode = dtor_list; pnode != nullptr; pnode = pnext)\n    {\n        for (int i = pnode->count - 1; i >= 0; --i)\n        {\n            if (pnode->funcs[i])\n                pnode->funcs[i]();\n        }\n        /*\n         * Free every TlsDtorNode except the original one, which is statically\n         * allocated.\n         */\n        pnext = pnode->next;\n        if (pnext)\n        {\n            _free_crt(pnode);\n        }\n\n        /*\n         * Update the dtor_list to ensure completed destructors do not remain\n         * on the list. If a destructor exits with an exception the process\n         * will terminate. Windows will still invoke the TLS callback on\n         * process teardown, but we do not want to re-run destructors that have\n         * already run.\n         */\n        dtor_list = pnext;\n    }\n    CRT_WARNING_POP;\n}\n\n#ifdef _M_ARM64EC",
+  "language": "cpp",
+  "probability": 0.471245
+ },
+ {
+  "text": "Licensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n    http://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-->",
   "language": "html",
-  "probability": 0.999703
+  "probability": 0.327852
  },
  {
-  "text": "font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./files/inter-latin-ext-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;\n}\n\n/* inter-latin-wght-normal */\n@font-face {\n  font-family: 'Inter Variable';\n  font-style: normal;\n  font-display: swap;",
+  "text": "justify-content: center;\n\talign-items: center;\n}\n\n.monaco-description-button .monaco-button-label > .codicon,\n.monaco-description-button .monaco-button-description > .codicon {\n\tmargin: 0 0.2em;\n\tcolor: inherit !important;\n}\n\n/* default color styles - based on CSS variables */\n\n.monaco-button.default-colors,\n.monaco-button-dropdown.default-colors > .monaco-button{\n\tcolor: var(--vscode-button-foreground);\n\tbackground-color: var(--vscode-button-background);\n}",
   "language": "css",
-  "probability": 1.0
+  "probability": 0.96193
  },
  {
-  "text": "unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;\n}\n\n/* inter-latin-ext-wght-normal */\n@font-face {\n  font-family: 'Inter Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./files/inter-latin-ext-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;\n}\n\n/* inter-latin-wght-normal */\n@font-face {\n  font-family: 'Inter Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./files/inter-latin-wght-normal.woff2) format('woff2-variations');",
+  "text": ".monaco-editor .view-zones .view-lines .view-line span {\n\tdisplay: inline-block;\n}\n\n.monaco-editor .margin-view-zones .lightbulb-glyph:hover {",
   "language": "css",
-  "probability": 1.0
+  "probability": 0.995748
  },
  {
-  "text": "}\n\n/* inter-cyrillic-wght-italic */\n@font-face {\n  font-family: 'Inter Variable';\n  font-style: italic;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./files/inter-cyrillic-wght-italic.woff2) format('woff2-variations');\n  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;\n}\n\n/* inter-greek-ext-wght-italic */\n@font-face {\n  font-family: 'Inter Variable';\n  font-style: italic;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./files/inter-greek-ext-wght-italic.woff2) format('woff2-variations');\n  unicode-range: U+1F00-1FFF;\n}\n\n/* inter-greek-wght-italic */\n@font-face {\n  font-family: 'Inter Variable';\n  font-style: italic;",
-  "language": "css",
-  "probability": 1.0
- },
- {
-  "text": "font-family: 'Inter Variable';\n  font-style: italic;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./files/inter-greek-wght-italic.woff2) format('woff2-variations');\n  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;\n}\n\n/* inter-vietnamese-wght-italic */\n@font-face {\n  font-family: 'Inter Variable';\n  font-style: italic;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./files/inter-vietnamese-wght-italic.woff2) format('woff2-variations');\n  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;\n}\n\n/* inter-latin-ext-wght-italic */",
-  "language": "css",
-  "probability": 1.0
- },
- {
-  "text": "font-display: swap;\n  font-weight: 100 900;\n  src: url(./files/inter-greek-ext-opsz-normal.woff2) format('woff2-variations');\n  unicode-range: U+1F00-1FFF;\n}\n\n/* inter-greek-opsz-normal */\n@font-face {\n  font-family: 'Inter Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./files/inter-greek-opsz-normal.woff2) format('woff2-variations');\n  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;\n}\n\n/* inter-vietnamese-opsz-normal */\n@font-face {",
-  "language": "css",
-  "probability": 1.0
- },
- {
-  "text": "Now you can iterate over stores, indexes, and cursors:\n\n```js\nconst tx = db.transaction(storeName);\n\nfor await (const cursor of tx.store) {\n  // …\n}\n```\n\nEach yielded object is an `IDBCursor`. You can optionally use the advance methods to skip items (within an async iterator they return void):\n\n```js\nconst tx = db.transaction(storeName);\n\nfor await (const cursor of tx.store) {\n  console.log(cursor.value);\n  // Skip the next item\n  cursor.advance(2);\n}\n```\n\nIf you don't manually advance the cursor, `cursor.continue()` is called for you.\n\nStores and indexes also have an `iterate` method which has the same signature as `openCursor`, but returns an async iterator:\n\n```js\nconst index = db.transaction('books').store.index('author');\n\nfor await (const cursor of index.iterate('Douglas Adams')) {\n  console.log(cursor.value);\n}\n```\n\n# Examples",
+  "text": "```bash\n$ npm install jws\n```\n\n# Usage\n\n## jws.ALGORITHMS\n\nArray of supported algorithms. The following algorithms are currently supported.\n\nalg Parameter Value | Digital Signature or MAC Algorithm\n----------------|----------------------------\nHS256 | HMAC using SHA-256 hash algorithm\nHS384 | HMAC using SHA-384 hash algorithm\nHS512 | HMAC using SHA-512 hash algorithm\nRS256 | RSASSA using SHA-256 hash algorithm\nRS384 | RSASSA using SHA-384 hash algorithm\nRS512 | RSASSA using SHA-512 hash algorithm\nPS256 | RSASSA-PSS using SHA-256 hash algorithm\nPS384 | RSASSA-PSS using SHA-384 hash algorithm\nPS512 | RSASSA-PSS using SHA-512 hash algorithm\nES256 | ECDSA using P-256 curve and SHA-256 hash algorithm\nES384 | ECDSA using P-384 curve and SHA-384 hash algorithm\nES512 | ECDSA using P-521 curve and SHA-512 hash algorithm",
   "language": "markdown",
-  "probability": 0.770657
+  "probability": 0.766036
  },
  {
-  "text": "var sym = Symbol();\nassert(toPrimitive(Object(sym)) === sym);\n```",
-  "language": "javascript",
-  "probability": 0.690408
- },
- {
-  "text": "npm install --save-dev @babel/plugin-bugfix-safari-class-field-initializer-scope\n```\n\nor using yarn:\n\n```sh\nyarn add @babel/plugin-bugfix-safari-class-field-initializer-scope --dev",
+  "text": "# Summary\nThis package contains type definitions for estree-jsx (https://github.com/facebook/jsx).\n\n# Details\nFiles were exported from https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/estree-jsx.\n\n### Additional Details\n * Last updated: Fri, 23 Feb 2024 02:11:41 GMT\n * Dependencies: [@types/estree](https://npmjs.com/package/@types/estree)\n\n# Credits\nThese definitions were written by [Tony Ross](https://github.com/antross).",
   "language": "markdown",
-  "probability": 0.999928
+  "probability": 0.994563
  },
  {
-  "text": "var rack = hat.rack(bits=128, base=16, expandBy)\n------------------------------------------------\n\nMake a new hat rack. Call `rack()` repeatedly to generate new IDs which are\nchecked for collisions.\n\nIf `expandBy` is specified, increment `bits` by this amount if too many\ncollisions occur. If `expandBy` isn't specified, `rack()` will throw if too many\ncollisions occur during generation.\n\nOptionally call `var id = rack(data)` to store `data` at the new ID.",
+  "text": "- [Deps] update `get-intrinsic` [`7df1216`](https://github.com/es-shims/es-set-tostringtag/commit/7df12167295385c2a547410e687cb0c04f3a34b9)\n- [Deps] update `hasown` [`993a7d2`](https://github.com/es-shims/es-set-tostringtag/commit/993a7d200e2059fd857ec1a25d0a49c2c34ae6e2)\n- [Dev Deps] add missing peer dep [`148ed8d`](https://github.com/es-shims/es-set-tostringtag/commit/148ed8db99a7a94f9af3823fd083e6e437fa1587)\n\n## [v2.0.3](https://github.com/es-shims/es-set-tostringtag/compare/v2.0.2...v2.0.3) - 2024-02-20\n\n### Commits\n\n- add types [`d538513`](https://github.com/es-shims/es-set-tostringtag/commit/d5385133592a32a0a416cb535327918af7fbc4ad)\n- [Deps] update `get-intrinsic`, `has-tostringtag`, `hasown` [`d129b29`](https://github.com/es-shims/es-set-tostringtag/commit/d129b29536bccc8a9d03a47887ca4d1f7ad0c5b9)\n- [Dev Deps] update `aud`, `npmignore`, `tape` [`132ed23`](https://github.com/es-shims/es-set-tostringtag/commit/132ed23c964a41ed55e4ab4a5a2c3fe185e821c1)\n- [Tests] fix hasOwn require [`f89c831`](https://github.com/es-shims/es-set-tostringtag/commit/f89c831fe5f3edf1f979c597b56fee1be6111f56)",
   "language": "markdown",
-  "probability": 0.572055
+  "probability": 0.999818
  },
  {
-  "text": "\"Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)\"\n  ],\n  \"sideEffects\": false,\n  \"type\": \"module\",\n  \"exports\": \"./index.js\",\n  \"files\": [\n    \"lib/\",\n    \"index.d.ts.map\",\n    \"index.d.ts\",\n    \"index.js\"\n  ],\n  \"dependencies\": {",
+  "text": "different lengths, or their contents differ.\n\n\nSystem requirements\n-------------------",
+  "language": "cpp",
+  "probability": 0.848976
+ },
+ {
+  "text": "leven('cat', 'cow');\n//=> 2\n```\n\n\n## Benchmark\n\n```\n$ npm run bench\n```",
+  "language": "markdown",
+  "probability": 0.999423
+ },
+ {
+  "text": "assert.equal(this, 1);\n\tassert.equal(a, 2);\n\tassert.equal(b, 3);\n\tassert.equal(arguments.length, 2);\n}\n\nconst fBound = callBindBasic([f, 1]);\n\ndelete Function.prototype.call;\ndelete Function.prototype.bind;\n\nfBound(2, 3);\n```\n\n## Tests\n\nClone the repo, `npm install`, and run `npm test`",
+  "language": "markdown",
+  "probability": 0.893035
+ },
+ {
+  "text": "See our website [@babel/plugin-transform-async-generator-functions](https://babeljs.io/docs/babel-plugin-transform-async-generator-functions) for more information.\n\n## Install\n\nUsing npm:\n\n```sh\nnpm install --save-dev @babel/plugin-transform-async-generator-functions\n```\n\nor using yarn:\n\n```sh",
+  "language": "markdown",
+  "probability": 0.999873
+ },
+ {
+  "text": "\"exports\": {\n    \"development\": \"./dev/index.js\",\n    \"default\": \"./index.js\"\n  },\n  \"dependencies\": {\n    \"micromark-util-symbol\": \"^2.0.0\"\n  },\n  \"scripts\": {\n    \"build\": \"micromark-build\"\n  },\n  \"xo\": {\n    \"envs\": [\n      \"shared-node-browser\"\n    ],\n    \"prettier\": true,\n    \"rules\": {\n      \"unicorn/prefer-code-point\": \"off\"\n    }\n  }\n}",
   "language": "json",
-  "probability": 0.99999
+  "probability": 0.999589
  },
  {
-  "text": "\"trailingComma\": \"none\"\n  },\n  \"devDependencies\": {\n    \"@babel/core\": \"^7.12.10\",\n    \"@babel/plugin-transform-typescript\": \"^7.12.17\",\n    \"@babel/preset-env\": \"^7.12.11\",\n    \"@eslint/js\": \"^9.9.1\",\n    \"@rollup/plugin-babel\": \"^6.0.3\",\n    \"@rollup/plugin-replace\": \"^6.0.3\",\n    \"@rollup/plugin-typescript\": \"^12.1.1\",\n    \"@types/jest\": \"^29.2.4\",\n    \"@types/node\": \"^20.11.20\",\n    \"babel-jest\": \"^29.0.1\",\n    \"eslint\": \"^9.9.1\",\n    \"eslint-config-prettier\": \"^10.1.8\",\n    \"fast-check\": \"^2.12.0\",\n    \"jest\": \"^29.0.1\",",
+  "text": "\"lib\"\n  ],\n  \"keywords\": [\n    \"ip\",\n    \"ipv4\",\n    \"ipv6\"\n  ],\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/whitequark/ipaddr.js.git\"",
   "language": "json",
-  "probability": 0.999999
+  "probability": 0.999903
  },
  {
-  "text": "\"vm\": true,\n\t\"node:vm\": [\">= 14.18 && < 15\", \">= 16\"],\n\t\"wasi\": [\">= 13.4 && < 13.5\", \">= 18.17 && < 19\", \">= 20\"],\n\t\"node:wasi\": [\">= 18.17 && < 19\", \">= 20\"],\n\t\"worker_threads\": \">= 11.7\",",
+  "text": "\"bugs\": {\n    \"url\": \"https://github.com/epoberezkin/fast-deep-equal/issues\"\n  },\n  \"homepage\": \"https://github.com/epoberezkin/fast-deep-equal#readme\",\n  \"devDependencies\": {\n    \"coveralls\": \"^3.1.0\",\n    \"dot\": \"^1.1.2\",\n    \"eslint\": \"^7.2.0\",\n    \"mocha\": \"^7.2.0\",\n    \"nyc\": \"^15.1.0\",\n    \"pre-commit\": \"^1.2.2\",\n    \"react\": \"^16.12.0\",\n    \"react-test-renderer\": \"^16.12.0\",\n    \"sinon\": \"^9.0.2\",\n    \"typescript\": \"^3.9.5\"\n  },\n  \"nyc\": {\n    \"exclude\": [\n      \"**/spec/**\",\n      \"node_modules\"\n    ],\n    \"reporter\": [\n      \"lcov\",\n      \"text-summary\"\n    ]\n  },\n  \"files\": [\n    \"index.js\",\n    \"index.d.ts\",\n    \"react.js\",",
   "language": "json",
-  "probability": 0.99797
+  "probability": 0.999563
  },
  {
-  "text": "{\n  \"name\": \"caniuse-lite\",\n  \"version\": \"1.0.30001814\",\n  \"description\": \"A smaller version of caniuse-db, with only the essentials!\",\n  \"keywords\": [\n    \"support\"\n  ],\n  \"license\": \"CC-BY-4.0\",\n  \"author\": {\n    \"name\": \"Ben Briggs\",\n    \"email\": \"beneb.info@gmail.com\",\n    \"url\": \"http://beneb.info\"\n  },\n  \"repository\": \"browserslist/caniuse-lite\",\n  \"funding\": [\n    {\n      \"type\": \"opencollective\",\n      \"url\": \"https://opencollective.com/browserslist\"\n    },\n    {\n      \"type\": \"tidelift\",\n      \"url\": \"https://tidelift.com/funding/github/npm/caniuse-lite\"\n    },\n    {\n      \"type\": \"github\",\n      \"url\": \"https://github.com/sponsors/ai\"\n    }\n  ],\n  \"files\": [\n    \"data\",\n    \"dist\"\n  ],\n  \"main\": \"dist/unpacker/index.js\"\n}",
+  "text": "\"type\": \"commonjs\",\n  \"author\": \"\",\n  \"license\": \"BSD-2-Clause\",\n  \"description\": \"A package to hold the Terser bin bundle as commonjs while keeping the rest of it ESM.\"\n}",
   "language": "json",
-  "probability": 0.999996
+  "probability": 0.995562
  },
  {
-  "text": "\"version\": \"1.6.2\",\n  \"description\": \"Efficient path tracking and pattern matching for XML/JSON parsers\",\n  \"main\": \"./lib/pem.cjs\",\n  \"type\": \"module\",\n  \"sideEffects\": false,\n  \"module\": \"./src/index.js\",\n  \"types\": \"./src/index.d.ts\",\n  \"exports\": {\n    \".\": {\n      \"import\": {\n        \"types\": \"./src/index.d.ts\",\n        \"default\": \"./src/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./lib/pem.d.cts\",\n        \"default\": \"./lib/pem.cjs\"\n      }\n    }\n  },\n  \"scripts\": {\n    \"test\": \"c8 --reporter=lcov --reporter=text node test/*test.js\",\n    \"bundle\": \"webpack --config webpack.cjs.config.js\"\n  },\n  \"keywords\": [\n    \"xml\",\n    \"html\",\n    \"json\",",
-  "language": "json",
-  "probability": 0.999998
- },
- {
-  "text": "{\n  \"name\": \"@babel/plugin-bugfix-safari-class-field-initializer-scope\",\n  \"version\": \"7.29.7\",\n  \"description\": \"Wrap class field initializers with IIFE to workaround https://webkit.org/b/236843\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/babel/babel.git\",\n    \"directory\": \"packages/babel-plugin-bugfix-safari-class-field-initializer-scope\"\n  },\n  \"homepage\": \"https://babel.dev/docs/en/next/babel-plugin-bugfix-safari-class-field-initializer-scope\",\n  \"license\": \"MIT\",\n  \"publishConfig\": {\n    \"access\": \"public\"\n  },\n  \"main\": \"./lib/index.js\",\n  \"exports\": {\n    \".\": {\n      \"types\": \"./lib/index.d.ts\",\n      \"default\": \"./lib/index.js\"\n    },\n    \"./package.json\": \"./package.json\"\n  },",
-  "language": "json",
-  "probability": 0.999998
- },
- {
-  "text": "\"license\": \"MIT\",\n\t\"repository\": \"sindresorhus/is-plain-obj\",\n\t\"funding\": \"https://github.com/sponsors/sindresorhus\",\n\t\"author\": {\n\t\t\"name\": \"Sindre Sorhus\",\n\t\t\"email\": \"sindresorhus@gmail.com\",\n\t\t\"url\": \"https://sindresorhus.com\"\n\t},",
-  "language": "json",
-  "probability": 0.999975
- },
- {
-  "text": "\"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/remix-run/react-router\",\n    \"directory\": \"packages/router\"\n  },\n  \"license\": \"MIT\",\n  \"author\": \"Remix Software <hello@remix.run>\",\n  \"sideEffects\": false,\n  \"main\": \"./dist/router.cjs.js\",\n  \"unpkg\": \"./dist/router.umd.min.js\",\n  \"module\": \"./dist/router.js\",\n  \"types\": \"./dist/index.d.ts\",\n  \"files\": [\n    \"dist/\",\n    \"*.ts\",\n    \"CHANGELOG.md\"\n  ],\n  \"engines\": {\n    \"node\": \">=14.0.0\"\n  },",
-  "language": "json",
-  "probability": 0.999999
- },
- {
-  "text": "{\n    \"rules\": {\n        \"multiline-comment-style\": 0,\n        \"capitalized-comments\": 0,\n        \"unicorn/escape-case\": 0,\n        \"unicorn/no-hex-escape\": 0,\n        \"unicorn/numeric-separators-style\": 0,\n        \"unicorn/prefer-spread\": 0\n    }\n}",
-  "language": "json",
-  "probability": 0.784913
- },
- {
-  "text": "\"keywords\": [\n    \"ip\",\n    \"proxy\",\n    \"x-forwarded-for\"\n  ],\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/fastify/proxy-addr.git\"\n  },\n  \"bugs\": {\n    \"url\": \"https://github.com/fastify/proxy-addr/issues\"\n  },\n  \"homepage\": \"https://github.com/fastify/proxy-addr#readme\",\n  \"funding\": [\n    {",
-  "language": "json",
-  "probability": 0.999971
- },
- {
-  "text": "\"keywords\": [\n    \"fast\",\n    \"linear\",\n    \"space\",\n    \"callback\",\n    \"diff\"\n  ],\n  \"engines\": {\n    \"node\": \"^14.15.0 || ^16.10.0 || >=18.0.0\"\n  },\n  \"main\": \"./build/index.js\",\n  \"types\": \"./build/index.d.ts\",\n  \"exports\": {\n    \".\": {\n      \"types\": \"./build/index.d.ts\",\n      \"default\": \"./build/index.js\"\n    },\n    \"./package.json\": \"./package.json\"\n  },\n  \"devDependencies\": {\n    \"@fast-check/jest\": \"^1.3.0\",\n    \"benchmark\": \"^2.1.4\",\n    \"diff\": \"^5.0.0\"\n  },\n  \"publishConfig\": {",
-  "language": "json",
-  "probability": 0.999999
- },
- {
-  "text": "\"jsdom\": \"^22.1.0\",\n    \"qs\": \"^6.11.2\",\n    \"query-string\": \"^8.1.0\",\n    \"querystringify\": \"^2.2.0\",\n    \"querystringify-ts\": \"^0.1.5\",\n    \"querystringparser\": \"^0.1.1\",\n    \"rome\": \"12.1.3\",\n    \"simple-git\": \"^3.19.0\",\n    \"vitest\": \"^0.31.4\"\n  },\n  \"repository\": {\n    \"url\": \"git+https://github.com/anonrig/fast-querystring.git\",\n    \"type\": \"git\"",
-  "language": "json",
-  "probability": 0.999989
- },
- {
-  "text": "pack .e -side top -fill x -padx 10 -pady 10\n\nproc on_show_input_changed {args} {\n\tglobal show_input\n\tif {$show_input} {\n\t\t.e configure -show \"\"\n\t} else {\n\t\t.e configure -show \"*\"\n\t}\n}\ntrace add variable show_input write \"on_show_input_changed\"\n\nset show_input 0\n\nif {!$yesno} {\n\tcheckbutton .cb_show -text \"Show input\" -variable show_input\n\tpack .cb_show -side top -anchor nw\n}\n\nframe .b\nbutton .b.ok     -text OK     -command finish\nbutton .b.cancel -text Cancel -command cancel\n\npack .b.ok -side left -expand 1\npack .b.cancel -side right -expand 1\npack .b -side bottom -fill x -padx 10 -pady 10\n\nbind . <Visibility> {focus -force .e}\nbind . <Key-Return> [list .b.ok invoke]\nbind . <Key-Escape> [list .b.cancel invoke]\nbind . <Destroy>    {set rc $rc}",
+  "text": "grid .adjust -row 0 -column 1 -sticky nsew -padx .15c -pady .15c\n\nlabelframe .name -text \"Name:\" -padx 1m -pady 1m\nentry .name.e -textvariable name -width 10\npack .name.e -side right -expand 1 -fill x\nbind .name.e <Return> {tc_loadNamedColor $name}\ngrid .name   -column 1 -row 1 -sticky nsew -padx .15c -pady .15c\n\n# Create the color display swatch on the right side of the window.\n\nlabelframe .sample -text \"Color:\" -padx 1m -pady 1m\nframe .sample.swatch -width 2c -height 5c -background $color\nlabel .sample.value -textvariable color -width 13 -font {Courier 12}\npack .sample.swatch -side top -expand yes -fill both\npack .sample.value -side bottom -pady .25c\ngrid .sample -row 0 -column 2 -sticky nsew -padx .15c -pady .15c -rowspan 2\n\n\n# The procedure below is invoked when one of the scales is adjusted.\n# It propagates color information from the current scale readings\n# to everywhere else that it is used.",
   "language": "shell",
-  "probability": 0.999773
+  "probability": 0.981208
  },
  {
-  "text": "if use_ext_cmd\n\tthen\n\t\texport BASE\n\t\teval $GIT_DIFFTOOL_EXTCMD '\"$LOCAL\"' '\"$REMOTE\"'\n\telse\n\t\tinitialize_merge_tool \"$merge_tool\" || exit 1",
+  "text": "-n|--dry-run)\n\t\tdry_run=1\n\t\t;;\n\t--patches)\n\t\tshift\n\t\tQUILT_PATCHES=\"$1\"\n\t\t;;\n\t--series)\n\t\tshift\n\t\tQUILT_SERIES=\"$1\"\n\t\t;;\n\t--keep-non-patch)\n\t\tMAILINFO_OPT=\"-b\"\n\t\t;;\n\t--)\n\t\tshift\n\t\tbreak;;\n\t*)\n\t\tusage\n\t\t;;\n\tesac\n\tshift\ndone\n\n# Quilt Author",
   "language": "shell",
-  "probability": 0.995227
+  "probability": 0.999973
  },
  {
-  "text": "\"$GIT_DIFFTOOL_EXTCMD\"\n\t\telse\n\t\t\tprintf \"Launch '%s' [Y/n]? \" \"$merge_tool\"\n\t\tfi\n\t\tread ans || return\n\t\tif test \"$ans\" = n\n\t\tthen\n\t\t\treturn\n\t\tfi\n\tfi\n\n\tif use_ext_cmd\n\tthen\n\t\texport BASE\n\t\teval $GIT_DIFFTOOL_EXTCMD '\"$LOCAL\"' '\"$REMOTE\"'\n\telse",
+  "text": "#set -vx\n\n# At this time, while this script is trivial, we ignore any parameters given.\n# However, for backwards compatibility reasons, future versions of this script must \n# support the syntax \"update-ca-trust extract\" trigger the generation of output \n# files in $DEST.\n\nDEST=/etc/pki/ca-trust/extracted\n\n# OpenSSL PEM bundle that includes trust flags\n# (BEGIN TRUSTED CERTIFICATE)\n/usr/bin/p11-kit extract --format=openssl-bundle --filter=certificates --overwrite --comment $DEST/openssl/ca-bundle.trust.crt\n/usr/bin/p11-kit extract --format=pem-bundle --filter=ca-anchors --overwrite --comment --purpose server-auth $DEST/pem/tls-ca-bundle.pem\n/usr/bin/p11-kit extract --format=pem-bundle --filter=ca-anchors --overwrite --comment --purpose email $DEST/pem/email-ca-bundle.pem\n/usr/bin/p11-kit extract --format=pem-bundle --filter=ca-anchors --overwrite --comment --purpose code-signing $DEST/pem/objsign-ca-bundle.pem\n/usr/bin/p11-kit extract --format=java-cacerts --filter=ca-anchors --overwrite --purpose server-auth $DEST/java/cacerts\n\n# The usual symbolic links are not present to keep these file in sync in MSYS2, so copying is necessary\nmkdir -p /usr/ssl/certs",
   "language": "shell",
-  "probability": 0.999525
+  "probability": 0.933197
  },
  {
-  "text": "use_ext_cmd () {\n\ttest -n \"$GIT_DIFFTOOL_EXTCMD\"\n}\n\nlaunch_merge_tool () {\n\t# Merged is the filename as it appears in the work tree\n\t# Local is the contents of a/filename\n\t# Remote is the contents of b/filename\n\t# Custom merge tool commands might use $BASE so we provide it\n\tMERGED=\"$1\"\n\tLOCAL=\"$2\"\n\tREMOTE=\"$3\"\n\tBASE=\"$1\"\n\n\t# $LOCAL and $REMOTE are temporary files so prompt\n\t# the user with the real $MERGED name before launching $merge_tool.\n\tif should_prompt\n\tthen\n\t\tprintf \"\\nViewing (%s/%s): '%s'\\n\" \"$GIT_DIFF_PATH_COUNTER\" \\\n\t\t\t\"$GIT_DIFF_PATH_TOTAL\" \"$MERGED\"\n\t\tif use_ext_cmd\n\t\tthen\n\t\t\tprintf \"Launch '%s' [Y/n]? \" \\\n\t\t\t\t\"$GIT_DIFFTOOL_EXTCMD\"\n\t\telse\n\t\t\tprintf \"Launch '%s' [Y/n]? \" \"$merge_tool\"\n\t\tfi",
+  "text": "fi\n\t\t((c++))\n\tdone\n\treturn 1\n}\n\n# Try to count non option arguments passed on the command line for the\n# specified git command.\n# When options are used, it is necessary to use the special -- option to\n# tell the implementation were non option arguments begin.\n# XXX this can not be improved, since options can appear everywhere, as\n# an example:\n#\tgit mv x -n y\n#\n# __git_count_arguments requires 1 argument: the git command executed.\n__git_count_arguments ()\n{\n\tlocal word i c=0\n\n\t# Skip \"git\" (first argument)\n\tfor ((i=$__git_cmd_idx; i < ${#words[@]}; i++)); do\n\t\tword=\"${words[i]}\"\n\n\t\tcase \"$word\" in\n\t\t\t--)\n\t\t\t\t# Good; we can assume that the following are only non\n\t\t\t\t# option arguments.\n\t\t\t\t((c = 0))\n\t\t\t\t;;\n\t\t\t\"$1\")\n\t\t\t\t# Skip the specified git command and discard git\n\t\t\t\t# main options\n\t\t\t\t((c = 0))\n\t\t\t\t;;\n\t\t\t?*)\n\t\t\t\t((c++))\n\t\t\t\t;;\n\t\tesac\n\tdone",
   "language": "shell",
-  "probability": 0.999313
+  "probability": 0.932953
  },
  {
-  "text": "pack [label ._iconWindow.i -image TclPowered]\n    wm iconname . [mc \"tkWidgetDemo\"]\n}\n\nif {\"defaultFont\" ni [font names]} {\n    # TIP #145 defines some standard named fonts\n    if {\"TkDefaultFont\" in [font names] && \"TkFixedFont\" in [font names]} {\n        # FIX ME: the following technique of cloning the font to copy it works\n        #         fine but means that if the system font is changed by Tk\n        #         cannot update the copied font. font alias might be useful\n        #         here -- or fix the app to use TkDefaultFont etc.\n        font create mainFont   {*}[font configure TkDefaultFont]\n        font create fixedFont  {*}[font configure TkFixedFont]\n        font create boldFont   {*}[font configure TkDefaultFont] -weight bold\n        font create titleFont  {*}[font configure TkDefaultFont] -weight bold",
+  "text": "# If a bisection is in progress get the terms being used.\n\tlocal term_bad term_good\n\tif [ -f \"$__git_repo_path\"/BISECT_TERMS ]; then\n\t\tterm_bad=$(__git bisect terms --term-bad)\n\t\tterm_good=$(__git bisect terms --term-good)\n\tfi\n\n\t# We will complete any custom terms, but still always complete the\n\t# more usual bad/new/good/old because git bisect gives a good error\n\t# message if these are given when not in use, and that's better than\n\t# silent refusal to complete if the user is confused.\n\t#",
   "language": "shell",
-  "probability": 0.637168
+  "probability": 0.982731
+ },
+ {
+  "text": "die () {\n\techo \"$*\" >&2\n\texit 1\n}\n\nWORDPAD=\"$(ls {\"$PROGRAMFILES/Windows NT\",\"$SYSTEMROOT\"}/*/wordpad.exe 2>&- | head -1)\"\n\ntest $# = 1 ||\ndie \"Usage: $0 <file>\"\n\ncase \"$1\" in\n\\\\*|/*|?:*) ;; # do nothing\n*) set \"$(pwd -W)/$1\";;\nesac\n\ncase \"$1\" in\n*/.git/*) ;; # needs LF line endings\n*) exec \"$WORDPAD\" \"$1\" || die \"Could not launch $WORDPAD\";;\nesac\n\n\"$WORDPAD\" \"$1\" &&\ndos2unix.exe \"$1\" &&\ncase \"$1\" in\n*/COMMIT_EDITMSG|*\\\\COMMIT_EDITMSG)\n\t! columns=\"$(git config format.commitmessagecolumns)\" || {",
+  "language": "shell",
+  "probability": 0.999916
+ },
+ {
+  "text": "# You should have received a copy of the GNU General Public License\n# along with this program.  If not, see <https://www.gnu.org/licenses/>.\n\nversion=\"gunzip (gzip) 1.15\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software.  You may redistribute copies of it under the terms of\nthe GNU General Public License <https://www.gnu.org/licenses/gpl.html>.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by Paul Eggert.\"\n\nusage=\"Usage: $0 [OPTION]... [FILE]...\nUncompress FILEs (by default, in-place).\n\nMandatory arguments to long options are mandatory for short options too.\n\n  -c, --stdout      write on standard output, keep original files unchanged\n  -f, --force       force overwrite of output file and compress links\n  -k, --keep        keep (don't delete) input files\n  -l, --list        list compressed file contents\n  -n, --no-name     do not save or restore the original name and timestamp\n  -N, --name        save or restore the original name and timestamp\n  -q, --quiet       suppress all warnings\n  -r, --recursive   operate recursively on directories\n  -S, --suffix=SUF  use suffix SUF on compressed files\n      --synchronous synchronous output (safer if system crashes, but slower)\n  -t, --test        test compressed file integrity\n  -v, --verbose     verbose mode\n      --help        display this help and exit\n      --version     display version information and exit\n\nWith no FILE, or when FILE is -, read standard input.",
+  "language": "shell",
+  "probability": 0.995429
+ },
+ {
+  "text": "#\n\n\"$MYLOC/docx2txt.pl\" \"$1\" \"$TEXTFILE\"\nif [ $? == 0 ]\nthen\n    echo -e \"\\nText extracted from <$1> is available in <$TEXTFILE>.\\n\"\nelse\n    echo -e \"\\nFailed to extract text from <$1>!\\n\"",
+  "language": "shell",
+  "probability": 0.998783
+ },
+ {
+  "text": "content of a .docx file.\n\n_USAGE_\n\n    exit 1\n}\n\n[ $# != 1 ] && usage\n\n#\n# Remove trailing '/'s if any, when input specifies a directory.\n#\nshopt -s extglob\nset \"${1%%+(/)}\"\n\nif [ -d \"$1\" ]\nthen\n    if ! [ -r \"$1\" -a -x \"$1\" ]\n    then\n        echo -e \"\\nCan't access/read input directory <$1>!\\n\"\n        exit 1\n    fi",
+  "language": "shell",
+  "probability": 0.999521
+ },
+ {
+  "text": "fi\n    else\n      # Append a colon so that the last character will never be a newline\n      # which would otherwise get lost in shell command substitution.\n      i=\"$i:\"\n\n      # Escape & \\ | and newlines only if such characters are present\n      # (speed optimization).\n      case $i in\n      (*'\n'* | *'&'* | *'\\'* | *'|'*)\n        # If sed fails, set i to a known safe string to ensure that\n        # failing sed did not create a half-escaped dangerous string.\n        i=$(printf '%s\\n' \"$i\" | LC_ALL=C sed 's/[&\\|]/\\\\&/g; $!s/$/\\\\/') ||\n            i='(unknown filename):';;\n      esac\n\n      # $i already ends with a colon so do not add it here.\n      sed_script=\"s|^|$i|\"\n\n      # If grep or sed fails, pick the larger value of the two exit statuses.\n      # If sed fails, use at least 2 since we use >= 2 to indicate errors.\n      r=$(\n        exec 4>&1\n        (eval \"$grep\" 4>&-; echo $? >&4) 3>&- |\n            LC_ALL=C sed \"$sed_script\" >&3 4>&-\n      ) || {\n        sed_status=$?",
+  "language": "shell",
+  "probability": 0.997967
+ },
+ {
+  "text": "[ -z \"$AWKPATH\" ] && AWKPATH=`gawk 'BEGIN {print ENVIRON[\"AWKPATH\"]}'`\n\texport AWKPATH=\"$AWKPATH:$*\"\n}\n\ngawklibpath_default () {\n\tunset AWKLIBPATH\n\texport AWKLIBPATH=`gawk 'BEGIN {print ENVIRON[\"AWKLIBPATH\"]}'`\n}\n\ngawklibpath_prepend () {\n\t[ -z \"$AWKLIBPATH\" ] && \\\n\t\tAWKLIBPATH=`gawk 'BEGIN {print ENVIRON[\"AWKLIBPATH\"]}'`\n\texport AWKLIBPATH=\"$*:$AWKLIBPATH\"",
+  "language": "shell",
+  "probability": 0.948096
  }
 ]

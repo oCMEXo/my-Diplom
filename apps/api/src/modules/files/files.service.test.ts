@@ -117,6 +117,24 @@ describe("files.service", () => {
     expect(explicit.language).toBe("markdown");
   });
 
+  it("keeps a chosen language when the new name says nothing about it", async () => {
+    const owner = await user();
+    const p = await project(owner.id);
+    const file = await createFile(owner.id, p.id, { path: "script", type: "code" });
+    await updateFile(owner.id, p.id, file.id, { language: "python" });
+
+    const renamed = await updateFile(owner.id, p.id, file.id, { path: "tool" });
+    expect(renamed.language).toBe("python");
+  });
+
+  it("refuses a language for a document or a board", async () => {
+    const owner = await user();
+    const p = await project(owner.id);
+    const doc = await createFile(owner.id, p.id, { path: "notes.md", type: "doc" });
+
+    await expect(updateFile(owner.id, p.id, doc.id, { language: "python" })).rejects.toMatchObject({ statusCode: 400 });
+  });
+
   it("deletes a file", async () => {
     const owner = await user();
     const p = await project(owner.id);

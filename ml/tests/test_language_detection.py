@@ -6,7 +6,7 @@ import pytest
 from collect import assign_splits
 from langdetect.data import MODEL, group_of, snippets_of
 from langdetect.features import code_features, code_tokens, long_enough
-from train import predict_exported
+from langdetect.model import predict_exported
 
 
 def test_tokens_keep_words_numbers_and_short_symbol_runs():
@@ -40,8 +40,23 @@ def test_snippets_are_windows_of_the_file():
 
 def test_package_versions_share_a_group():
     assert group_of("node-packages/zod@3.25.0/node_modules/zod/a.ts") == group_of("node-packages/zod@3.24.1/node_modules/zod/b.ts")
-    assert group_of("node-packages/@babel+core@7.26.0/x.js") == "node-packages/@babel+core"
+    assert group_of("node-packages/@babel+core@7.26.0/node_modules/@babel/core/x.js") == "node-packages/@babel/core"
     assert group_of("python-stdlib/asyncio/tasks.py") == "python-stdlib/asyncio/tasks.py"
+
+
+def test_the_group_is_the_package_that_holds_the_file():
+    key = "node-packages/@vitejs+plugin-react@4.7.0_x/node_modules/vite/dist/node/index.js"
+    assert group_of(key) == "node-packages/vite"
+
+
+def test_snippet_length_is_counted_after_trimming():
+    text = "\n\n\n" + "\n".join(f"value_{i} = compute(item_{i}, factor={i})" for i in range(30)) + "\n\n\n"
+    for snippet, lines in snippets_of(text, 20, random.Random(5), 4, 40, 40):
+        assert lines == snippet.count("\n") + 1 >= 4
+
+
+def test_length_check_stops_early_on_huge_text():
+    assert long_enough("x" * 5_000_000)
 
 
 def test_a_package_never_lands_in_two_splits():

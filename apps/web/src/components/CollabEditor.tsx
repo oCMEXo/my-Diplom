@@ -12,6 +12,7 @@ import type { HocuspocusProvider } from "@hocuspocus/provider";
 export interface EditorController {
   getCode: () => string;
   subscribe: (handler: (text: string) => void) => () => void;
+  watch: (handler: () => void) => () => void;
   setErrorLine: (line: number | null) => void;
   revealLine: (line: number, column?: number) => () => void;
   getCursorLine: () => number;
@@ -117,6 +118,11 @@ export function CollabEditor({
         const listener = () => handler(yText.toString());
         yText.observe(listener);
         listener();
+        return () => yText.unobserve(listener);
+      },
+      watch: (handler) => {
+        const listener = () => handler();
+        yText.observe(listener);
         return () => yText.unobserve(listener);
       },
       setErrorLine: (line) =>

@@ -7,6 +7,10 @@ describe("withoutToken", () => {
     expect(withoutToken("/ws?token=abc&projectId=1")).toBe("/ws?token=***&projectId=1");
   });
 
+  it("hides the one-time code and state of the GitHub sign-in", () => {
+    expect(withoutToken("/auth/github/callback?code=abc123&state=xyz")).toBe("/auth/github/callback?code=***&state=***");
+  });
+
   it("leaves other addresses alone", () => {
     expect(withoutToken("/projects/1/files?tokenish=1")).toBe("/projects/1/files?tokenish=1");
     expect(withoutToken("/health")).toBe("/health");

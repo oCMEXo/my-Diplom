@@ -12,7 +12,7 @@ from langdetect.data import DATASET, LANGUAGES, MANIFEST, ROOT, group_of, snippe
 SETTINGS = {
     "seed": 20261203,
     "max_files_per_language": 700,
-    "max_files_per_group": 15,
+    "max_files_per_group": 6,
     "val_share": 0.15,
     "test_share": 0.15,
     "snippets_per_language": 1500,
@@ -43,13 +43,20 @@ SHEBANG = re.compile(r"^#!\s*(/usr)?/bin/(env\s+)?(ba|da)?sh\b")
 SKIP_DIRS = {".git", "__pycache__", ".cache"}
 CACHE = ROOT / "data" / "scan-cache.json.gz"
 SCAN_SETTINGS = ("min_file_bytes", "max_file_bytes", "max_line_length", "max_average_line_length")
+SCAN_VERSION = 2
+
+
+def is_link(path: str) -> bool:
+    return os.path.islink(path) or os.path.isjunction(path)
 
 
 def files_in(folder: str):
     for current, dirs, names in os.walk(folder):
-        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not is_link(os.path.join(current, d))]
         for name in names:
-            yield Path(current) / name
+            path = os.path.join(current, name)
+            if not is_link(path):
+                yield Path(path)
 
 
 def wanted(path: Path, source: dict, head: str) -> bool:
@@ -104,7 +111,7 @@ def read_text(path: Path) -> str | None:
 
 
 def scan(sources: list[dict], rescan: bool) -> dict[str, list[tuple[str, str]]]:
-    fingerprint = hashlib.sha1(json.dumps([sources, {name: SETTINGS[name] for name in SCAN_SETTINGS}], sort_keys=True).encode("utf-8")).hexdigest()
+    fingerprint = hashlib.sha1(json.dumps([SCAN_VERSION, sources, {name: SETTINGS[name] for name in SCAN_SETTINGS}], sort_keys=True).encode("utf-8")).hexdigest()
     if CACHE.exists() and not rescan:
         with gzip.open(CACHE, "rt", encoding="utf-8") as file:
             cached = json.load(file)
@@ -147,8 +154,7 @@ def main() -> None:
     scanned = scan(sources, rescan="--rescan" in sys.argv)
     for language in LANGUAGES:
         chosen_sources = [s for s in sources if s["language"] == language]
-        files = [(key, text) for key, text in scanned[language]]
-        files.sort()
+        files = sorted(scanned[language])
         rng.shuffle(files)
         per_group: dict[str, int] = {}
         chosen: list[tuple[str, str]] = []
@@ -174,19 +180,21 @@ def main() -> None:
                 unique.add(snippet)
                 samples.append({"language": language, "split": split, "source": key, "lines": lines, "text": snippet})
                 snippets_per_split[split] += 1
+        groups_per_split = {split: len({g for g, s in splits.items() if s == split}) for split in ("train", "val", "test")}
         manifest[language] = {
             "sources": sorted({s["name"] for s in chosen_sources}),
             "files_found": len(files),
             "files": files_per_split,
+            "groups": groups_per_split,
             "snippets": snippets_per_split,
         }
         print(f"{language:<11} files {len(chosen):>4} of {len(files):>5}  snippets {snippets_per_split}")
 
     DATASET.parent.mkdir(parents=True, exist_ok=True)
-    with DATASET.open("w", encoding="utf-8") as file:
+    with DATASET.open("w", encoding="utf-8", newline="\n") as file:
         for sample in samples:
             file.write(json.dumps(sample, ensure_ascii=False) + "\n")
-    MANIFEST.write_text(json.dumps({"settings": SETTINGS, "total": len(samples), "languages": manifest}, indent=2) + "\n", encoding="utf-8")
+    MANIFEST.write_text(json.dumps({"settings": SETTINGS, "total": len(samples), "languages": manifest}, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"\n{len(samples)} snippets in data/dataset.jsonl")
 
 

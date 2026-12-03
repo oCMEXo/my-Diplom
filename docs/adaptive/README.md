@@ -19,7 +19,7 @@ says how, and where to check it.
 | Responsive grid and relative units, nothing overlaps | CSS grid and flexbox. Font sizes and spacing are in `rem`, so browser zoom scales the whole interface. Row actions in the file list and the delete button on project cards sit next to their link, never on top of it. | `components/layout/FileTree.tsx`, `pages/ProjectsPage.tsx` |
 | Main navigation on every device | Desktop: project rail, file list and chat always visible. Phone and tablet: the same navigation opens from the menu and chat buttons in the editor header, as full-height drawers. | `pages/ProjectPage.tsx`, `components/layout/SidePanel.tsx` |
 | Touch targets of at least 44 px | On touch screens (`pointer: coarse`) every button, link, field, tab and menu item has `min-height` and `min-width` of 44 px. Actions that appear on hover with a mouse are always visible on touch screens. | `apps/web/src/index.css` |
-| Text contrast WCAG 2.1 AA (4.5:1) | All text colors pass on all backgrounds in both themes. The lowest is 5.03:1 in the dark theme and 5.09:1 in the light one. | `apps/web/src/index.css`, `/design-system` |
+| Text contrast WCAG 2.1 AA (4.5:1) | Every text color passes on the three main backgrounds (main, surface, canvas) in both themes: the lowest is 5.03:1 in the dark theme and 5.09:1 in the light one. The end-to-end audit also measures every visible text against its real background on every screen. | `apps/web/src/index.css`, `/design-system` |
 | One palette and typography | Colors are CSS variables with a dark and a light theme. Inter for the interface, JetBrains Mono for code. Sizes are the same on all devices; only the layout changes. | `apps/web/src/index.css`, `apps/web/tailwind.config.js` |
 | Mock-ups for 3 devices with reusable components | The PDF above, made from the real app by [build.mjs](build.mjs). | `docs/adaptive` |
 
@@ -45,7 +45,7 @@ On each screen it fails if:
 - on a touch screen, a button, link, field or tab is smaller than 44 × 44 px;
 - a visible text has less than 4.5:1 contrast with its real background (3:1 for large text).
 
-It runs with the other end-to-end tests on every push:
+It runs with the other end-to-end tests on every push to `main` and every pull request:
 
 ```bash
 pnpm --filter @collab/e2e e2e -- adaptive

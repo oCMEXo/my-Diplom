@@ -27,9 +27,20 @@ default_env() {
   grep -q "^$1=" "$ENV_FILE" || echo "$1=$2" >> "$ENV_FILE"
 }
 
+command -v gcloud >/dev/null || { echo "gcloud is not installed on this machine" >&2; exit 1; }
+
 secret() {
-  local var=$1 name=$2 bytes=$3 value
-  value=$(gcloud secrets versions access latest --secret="collab-$name" 2>/dev/null || true)
+  local var=$1 name=$2 bytes=$3 value errors
+  errors=$(mktemp)
+  if ! value=$(gcloud secrets versions access latest --secret="collab-$name" --quiet 2>"$errors"); then
+    if ! grep -q "NOT_FOUND" "$errors"; then
+      cat "$errors" >&2
+      rm -f "$errors"
+      exit 1
+    fi
+    value=""
+  fi
+  rm -f "$errors"
   if [ -z "$value" ]; then
     value=$(read_env "$var")
     [ -n "$value" ] || value=$(openssl rand -hex "$bytes")

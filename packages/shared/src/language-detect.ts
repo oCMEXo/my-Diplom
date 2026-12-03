@@ -31,7 +31,11 @@ export function codeTokens(text: string): string[] {
 }
 
 export function longEnough(text: string): boolean {
-  return (text.match(NOT_SPACE)?.length ?? 0) >= DETECT_MIN_CHARS;
+  const matches = text.matchAll(NOT_SPACE);
+  for (let found = 0; found < DETECT_MIN_CHARS; found++) {
+    if (matches.next().done) return false;
+  }
+  return true;
 }
 
 export function codeFeatures(text: string): string[] {

@@ -20,7 +20,7 @@ document. Summaries, examples and error messages for each endpoint are in
 ## What is in the specification
 
 - 63 endpoints in 9 groups, each with a summary, a description and an `operationId`
-- an example for every request body and every response
+- an example for every request body and every JSON response (the ZIP download is described as binary)
 - every status code an endpoint can return, with the real error messages
 - 60 named data models (`User`, `Project`, `File`, `Message`, `Class`, …) in `components/schemas`
 - shared responses for 401, 429 and 500, and the `bearerAuth` security scheme
@@ -40,7 +40,7 @@ The API tests ([openapi.test.ts](../../apps/api/src/openapi/openapi.test.ts)) fa
 - an endpoint marked as needing a token answers without one (each one is called without a token and
   must return 401)
 
-GitHub Actions runs the tests and `pnpm api:lint` on every push.
+GitHub Actions runs the tests and `pnpm api:lint` on every push to `main` and every pull request.
 
 ## Conventions
 

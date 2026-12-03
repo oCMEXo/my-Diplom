@@ -1,5 +1,6 @@
 import nodemailer, { type Transporter } from "nodemailer";
 import { env } from "../env.js";
+import { logger } from "./logger.js";
 
 export interface Mail {
   to: string;
@@ -27,13 +28,13 @@ export async function sendMail(mail: Mail) {
   }
   const smtp = getTransport();
   if (!smtp) {
-    if (env.NODE_ENV === "development") console.info(`[mail] SMTP_URL is not set. To ${mail.to}: ${mail.subject}\n${mail.text}`);
-    else console.warn(`[mail] SMTP_URL is not set; an email to ${mail.to.replace(/^.*@/, "*@")} was not sent`);
+    if (env.NODE_ENV === "development") logger.info({ to: mail.to, subject: mail.subject, text: mail.text }, "mail not sent: SMTP_URL is not set");
+    else logger.warn({ to: mail.to.replace(/^.*@/, "*@") }, "mail not sent: SMTP_URL is not set");
     return;
   }
   try {
     await smtp.sendMail({ from: env.MAIL_FROM, ...mail });
   } catch (error) {
-    console.error("[mail] sending failed:", (error as Error).message);
+    logger.error({ err: error }, "mail sending failed");
   }
 }

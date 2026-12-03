@@ -37,9 +37,7 @@ gcloud config set project <project-id>
 gcloud services enable compute.googleapis.com
 gcloud compute addresses create collab-ip --region=europe-north1
 gcloud compute firewall-rules create collab-web --allow=tcp:80,tcp:443,udp:443 --target-tags=collab-web
-gcloud compute instances create collab --zone=europe-north1-a --machine-type=e2-medium \
-  --image-family=debian-12 --image-project=debian-cloud --boot-disk-size=30GB --boot-disk-type=pd-balanced \
-  --address=collab-ip --tags=collab-web --metadata-from-file=startup-script=infra/gcp/vm-setup.sh
+gcloud compute instances create collab --zone=europe-north1-a --machine-type=e2-medium --image-family=debian-12 --image-project=debian-cloud --boot-disk-size=30GB --boot-disk-type=pd-balanced --address=collab-ip --tags=collab-web --metadata-from-file=startup-script=infra/gcp/vm-setup.sh
 ```
 
 `infra/gcp/vm-setup.sh` installs Docker, adds 2 GB of swap and pulls the sandbox images.
@@ -51,7 +49,8 @@ node infra/gcp/cloud-setup.mjs
 ```
 
 It creates the backup bucket, the secrets and the `collab-vm` service account, moves the VM to that
-account (the VM restarts once) and deletes the default rule that opens RDP. It is safe to run again.
+account (the VM restarts once) and deletes the default rule that opens RDP. It is safe to run again. Run it
+once more after the first deploy: then it takes away the VM's right to write secrets.
 
 ## Every update
 
@@ -105,22 +104,26 @@ host kernel.
 
 ## Backups
 
-The `backup` service dumps the database once a day into the `backups` volume and keeps 7 days. To make one
-now, or to restore one:
+The `backup` service dumps the database when it starts and then once a day into the `backups` volume
+(files like `collab-2026-12-03T030000Z.dump`) and keeps 7 days. To make one now, or to restore one:
 
 ```bash
 cd /opt/collab/src
 sudo docker compose -f infra/gcp/docker-compose.yml run --rm -e BACKUP_ONCE=1 backup
 sudo docker compose -f infra/gcp/docker-compose.yml exec backup ls -l /backups
-sudo docker compose -f infra/gcp/docker-compose.yml exec backup pg_restore --clean --if-exists --no-owner -d collab /backups/collab-2026-11-15.dump
+sudo docker compose -f infra/gcp/docker-compose.yml exec backup pg_restore --clean --if-exists --no-owner -d collab /backups/collab-2026-12-03T030000Z.dump
 ```
 
-The `backup-upload` service copies the dumps to the Cloud Storage bucket every hour, and the bucket keeps
-them 30 days, so the backups survive even if the VM's disk is lost:
+The `backup-upload` service copies new dumps to the Cloud Storage bucket every hour, and the bucket keeps
+them 30 days, so the backups survive even if the VM's disk is lost. The VM may add and read files in the
+bucket but not delete them. To restore from the bucket, on the VM:
 
 ```bash
 gcloud storage ls gs://<project-id>-collab-backups/backups/
-gcloud storage cp gs://<project-id>-collab-backups/backups/collab-2026-12-03.dump .
+gcloud storage cp gs://<project-id>-collab-backups/backups/collab-2026-12-03T030000Z.dump /tmp/
+cd /opt/collab/src
+sudo docker compose -f infra/gcp/docker-compose.yml cp /tmp/collab-2026-12-03T030000Z.dump backup:/backups/
+sudo docker compose -f infra/gcp/docker-compose.yml exec backup pg_restore --clean --if-exists --no-owner -d collab /backups/collab-2026-12-03T030000Z.dump
 ```
 
 ## Watching the site

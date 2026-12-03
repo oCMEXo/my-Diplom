@@ -9,12 +9,12 @@ to check it.
 | Requirement | Where it is | How to check |
 |---|---|---|
 | Public address | https://35-228-155-63.sslip.io, a static IP, with a free HTTPS certificate that Caddy gets and renews by itself | open the address; `curl https://35-228-155-63.sslip.io/api/health/ready` answers `{"status":"ok","database":"ok","redis":"ok"}` |
-| Step-by-step deployment | [Deploy from scratch](#deploy-from-scratch) below; details in [docs/deploy-gcp.md](../deploy-gcp.md) | the commands are the ones used for the live site |
+| Step-by-step deployment | [Deploy from scratch](#deploy-from-scratch) below; details in [docs/deploy-gcp.md](../deploy-gcp.md) | the commands are the ones used for the live site; each is one line and works in PowerShell and bash |
 | Cloud architecture and all resources | [Architecture](#architecture) and [Resources](#resources) below | `gcloud compute instances list`, `gcloud storage buckets list`, `gcloud secrets list` |
 | At least one managed service | **Cloud Storage**: daily database backups go to a bucket that deletes them after 30 days. **Secret Manager**: the database password, JWT keys and the run access code | `gcloud storage ls gs://project-d64af781-2588-4bb2-a48-collab-backups/backups/`; `gcloud secrets list` |
 | Secrets outside the code | The secrets are in Secret Manager. On each deploy the VM reads them and writes `/opt/collab/.env` (readable only by root), which Docker Compose passes to the services as environment variables. The repository has only `.env.example` files with placeholders. | `git grep -n "JWT_ACCESS_SECRET="` shows only examples; [remote-deploy.sh](../../infra/gcp/remote-deploy.sh) |
 | Network and firewall | Only 80 and 443 are open for the site, plus SSH for deploys. PostgreSQL, Redis and the internal services have no public ports: they talk inside the Docker network. See [Network](#network). | `gcloud compute firewall-rules list`; `nc -vz 35.228.155.63 5432` fails |
-| Least privilege | The VM runs as its own service account `collab-vm`, which may only write and read backups in one bucket and read and add versions of four secrets. It is not the default account with the Editor role. | `gcloud compute instances describe collab --zone europe-north1-a --format="value(serviceAccounts[0].email)"` |
+| Least privilege | The VM runs as its own service account `collab-vm` instead of the shared default compute account. It may only add and read objects in one bucket (it cannot delete backups) and read four secrets. It can add secret versions only until the first deploy has stored them. | `gcloud compute instances describe collab --zone europe-north1-a --format="value(serviceAccounts[0].email)"` |
 | No paid leftovers | [After the check](#after-the-check) lists the commands that delete everything | `gcloud compute instances list` and the other lists are empty afterwards |
 
 ## Architecture
@@ -84,7 +84,7 @@ cannot be reached from outside even if a firewall rule allowed it.
 ## Deploy from scratch
 
 You need the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install), Node.js 20+, pnpm and git.
-On Windows use PowerShell.
+Every command below is one line, so it works the same in PowerShell, Git Bash and Linux shells.
 
 1. Project and billing:
 
@@ -102,9 +102,7 @@ On Windows use PowerShell.
    ```bash
    gcloud compute addresses create collab-ip --region=europe-north1
    gcloud compute firewall-rules create collab-web --allow=tcp:80,tcp:443,udp:443 --target-tags=collab-web
-   gcloud compute instances create collab --zone=europe-north1-a --machine-type=e2-medium \
-     --image-family=debian-12 --image-project=debian-cloud --boot-disk-size=30GB --boot-disk-type=pd-balanced \
-     --address=collab-ip --tags=collab-web --metadata-from-file=startup-script=infra/gcp/vm-setup.sh
+   gcloud compute instances create collab --zone=europe-north1-a --machine-type=e2-medium --image-family=debian-12 --image-project=debian-cloud --boot-disk-size=30GB --boot-disk-type=pd-balanced --address=collab-ip --tags=collab-web --metadata-from-file=startup-script=infra/gcp/vm-setup.sh
    ```
 
    `vm-setup.sh` installs Docker and adds swap.
@@ -115,10 +113,12 @@ On Windows use PowerShell.
    node infra/gcp/cloud-setup.mjs
    ```
 
-   [cloud-setup.mjs](../../infra/gcp/cloud-setup.mjs) enables Secret Manager, creates the bucket with the
-   30-day rule, the four secrets and the `collab-vm` service account with access only to them, moves the
-   VM to that account (the VM restarts once) and deletes the open RDP rule. Running it again changes
-   nothing that is already in place.
+   [cloud-setup.mjs](../../infra/gcp/cloud-setup.mjs) enables Secret Manager, deletes the open RDP rule,
+   creates the bucket (30-day rule, no copies of deleted objects), the four secrets and the `collab-vm`
+   service account with access only to them, and moves the VM to that account. The VM restarts once;
+   the script starts it again even if a step fails. If it ever stops halfway, run
+   `gcloud compute instances start collab --zone=europe-north1-a` and run the script again: it skips
+   what is already in place.
 
 4. The app:
 
@@ -129,13 +129,34 @@ On Windows use PowerShell.
 
    [deploy.mjs](../../infra/gcp/deploy.mjs) builds the web app, sends the committed code to the VM and runs
    [remote-deploy.sh](../../infra/gcp/remote-deploy.sh) there. On the first run that script makes new
-   random secrets and stores them in Secret Manager; later runs read them back. Then it builds the
-   images, runs the database migrations and starts everything.
+   random secrets (or takes the ones already in `/opt/collab/.env`) and stores them in Secret Manager;
+   later runs read them back. Then it builds the images, runs the database migrations and starts
+   everything. If Secret Manager cannot be read, the deploy stops before anything is replaced.
 
-5. Check: open `https://<ip-with-dashes>.sslip.io`, and `/api/health/ready` must answer `ok`. The first
-   backup reaches the bucket within an hour.
+5. Run step 3 once more. Now that every secret has a value, the script takes away the VM's right to add
+   new secret versions, so the VM can only read them.
 
-Updates are only step 4.
+6. Check: open `https://<ip-with-dashes>.sslip.io`; `/api/health/ready` must answer `ok`. The first backup
+   reaches the bucket within an hour; `sudo docker compose -f infra/gcp/docker-compose.yml logs backup-upload`
+   on the VM shows the upload.
+
+Updates are only `node infra/gcp/deploy.mjs`.
+
+**Before the first deploy of new code to a site that already has data,** make a dump by hand, because
+the deploy runs the new database migrations:
+
+```bash
+gcloud compute ssh collab --zone=europe-north1-a --command "cd /opt/collab/src && sudo docker compose -f infra/gcp/docker-compose.yml exec -T postgres pg_dump -U collab -Fc collab | sudo tee /root/before-deploy.dump > /dev/null"
+```
+
+## Secrets: what to keep in mind
+
+- Secret Manager is the source of truth. A JWT key or the access code changed by hand in
+  `/opt/collab/.env` is replaced from Secret Manager on the next deploy. Other settings in `.env` (mail,
+  GitHub sign-in, limits) stay.
+- Do not change `collab-postgres-password` in Secret Manager: PostgreSQL keeps the password it was
+  created with, and the app would no longer log in.
+- Values are hex strings; the deploy script writes them into `.env` as they are.
 
 ## After the check
 
@@ -147,9 +168,12 @@ gcloud compute instances delete collab --zone=europe-north1-a
 gcloud compute addresses delete collab-ip --region=europe-north1
 gcloud compute firewall-rules delete collab-web
 gcloud storage rm --recursive gs://<project-id>-collab-backups
-for s in jwt-access-secret jwt-refresh-secret postgres-password run-access-code; do gcloud secrets delete collab-$s; done
+gcloud secrets delete collab-jwt-access-secret
+gcloud secrets delete collab-jwt-refresh-secret
+gcloud secrets delete collab-postgres-password
+gcloud secrets delete collab-run-access-code
 gcloud iam service-accounts delete collab-vm@<project-id>.iam.gserviceaccount.com
 ```
 
 Deleting the VM also deletes its disk. Afterwards `gcloud compute instances list`,
-`gcloud compute disks list` and `gcloud compute addresses list` are empty.
+`gcloud compute disks list` and `gcloud compute addresses list` are empty, and nothing is billed.

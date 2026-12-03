@@ -17,9 +17,11 @@ export const createFileSchema = z.object({
 });
 export type CreateFileInput = z.infer<typeof createFileSchema>;
 
+export const languageIdSchema = z.string().regex(/^[a-z0-9+#-]{1,30}$/, "Not a language name");
+
 export const updateFileSchema = z.object({
   path: filePath.optional(),
-  language: z.string().max(50).nullable().optional(),
+  language: languageIdSchema.nullable().optional(),
 });
 export type UpdateFileInput = z.infer<typeof updateFileSchema>;
 

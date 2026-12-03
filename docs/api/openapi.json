@@ -594,7 +594,7 @@
           },
           "language": {
             "type": "string",
-            "maxLength": 50,
+            "pattern": "^[a-z0-9+#-]{1,30}$",
             "nullable": true
           }
         },
@@ -4531,8 +4531,19 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 },
-                "example": {
-                  "message": "Please check the form: some fields are not valid."
+                "examples": {
+                  "case1": {
+                    "summary": "Please check the form: some fields are not valid.",
+                    "value": {
+                      "message": "Please check the form: some fields are not valid."
+                    }
+                  },
+                  "case2": {
+                    "summary": "Only code files have a language",
+                    "value": {
+                      "message": "Only code files have a language"
+                    }
+                  }
                 }
               }
             }
@@ -5037,6 +5048,12 @@
                     }
                   },
                   "case2": {
+                    "summary": "File not found",
+                    "value": {
+                      "message": "File not found"
+                    }
+                  },
+                  "case3": {
                     "summary": "Version not found",
                     "value": {
                       "message": "Version not found"
@@ -6758,8 +6775,31 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 },
-                "example": {
-                  "message": "Could not reach GitHub. Please try again."
+                "examples": {
+                  "case1": {
+                    "summary": "Could not reach GitHub. Please try again.",
+                    "value": {
+                      "message": "Could not reach GitHub. Please try again."
+                    }
+                  },
+                  "case2": {
+                    "summary": "GitHub did not return the repository archive.",
+                    "value": {
+                      "message": "GitHub did not return the repository archive."
+                    }
+                  },
+                  "case3": {
+                    "summary": "GitHub returned an unexpected download address.",
+                    "value": {
+                      "message": "GitHub returned an unexpected download address."
+                    }
+                  },
+                  "case4": {
+                    "summary": "Too many redirects while downloading from GitHub.",
+                    "value": {
+                      "message": "Too many redirects while downloading from GitHub."
+                    }
+                  }
                 }
               }
             }
@@ -7625,8 +7665,31 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 },
-                "example": {
-                  "message": "Could not reach GitHub. Please try again."
+                "examples": {
+                  "case1": {
+                    "summary": "Could not reach GitHub. Please try again.",
+                    "value": {
+                      "message": "Could not reach GitHub. Please try again."
+                    }
+                  },
+                  "case2": {
+                    "summary": "GitHub did not return the repository archive.",
+                    "value": {
+                      "message": "GitHub did not return the repository archive."
+                    }
+                  },
+                  "case3": {
+                    "summary": "GitHub returned an unexpected download address.",
+                    "value": {
+                      "message": "GitHub returned an unexpected download address."
+                    }
+                  },
+                  "case4": {
+                    "summary": "Too many redirects while downloading from GitHub.",
+                    "value": {
+                      "message": "Too many redirects while downloading from GitHub."
+                    }
+                  }
                 }
               }
             }

@@ -1,4 +1,4 @@
-import { prisma } from "@collab/db";
+import { Prisma, prisma } from "@collab/db";
 import type { CreateProjectInput, InviteMemberInput, InviteRole, ProjectRole } from "@collab/shared";
 import { AppError } from "../../lib/errors.js";
 import { requireProjectRole } from "../../lib/authorization.js";
@@ -109,9 +109,16 @@ export async function inviteMember(
     throw new AppError("This person is already in the project", 409);
   }
 
-  await prisma.projectMember.create({
-    data: { projectId, userId: user.id, role: input.role },
-  });
+  try {
+    await prisma.projectMember.create({
+      data: { projectId, userId: user.id, role: input.role },
+    });
+  } catch (err) {
+    if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
+      throw new AppError("This person is already in the project", 409);
+    }
+    throw err;
+  }
 
   return { userId: user.id, name: user.name, role: input.role };
 }

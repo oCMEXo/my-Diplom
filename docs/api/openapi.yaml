@@ -462,7 +462,7 @@ components:
           pattern: ^[^/].*[^/]$|^[^/]$
         language:
           type: string
-          maxLength: 50
+          pattern: ^[a-z0-9+#-]{1,30}$
           nullable: true
       additionalProperties: false
     File:
@@ -3067,8 +3067,15 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-              example:
-                message: "Please check the form: some fields are not valid."
+              examples:
+                case1:
+                  summary: "Please check the form: some fields are not valid."
+                  value:
+                    message: "Please check the form: some fields are not valid."
+                case2:
+                  summary: Only code files have a language
+                  value:
+                    message: Only code files have a language
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -3389,6 +3396,10 @@ paths:
                   value:
                     message: Project not found, or you have no access to it
                 case2:
+                  summary: File not found
+                  value:
+                    message: File not found
+                case3:
                   summary: Version not found
                   value:
                     message: Version not found
@@ -4484,8 +4495,23 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-              example:
-                message: Could not reach GitHub. Please try again.
+              examples:
+                case1:
+                  summary: Could not reach GitHub. Please try again.
+                  value:
+                    message: Could not reach GitHub. Please try again.
+                case2:
+                  summary: GitHub did not return the repository archive.
+                  value:
+                    message: GitHub did not return the repository archive.
+                case3:
+                  summary: GitHub returned an unexpected download address.
+                  value:
+                    message: GitHub returned an unexpected download address.
+                case4:
+                  summary: Too many redirects while downloading from GitHub.
+                  value:
+                    message: Too many redirects while downloading from GitHub.
       summary: Import a public GitHub repository
       description: Downloads a public repository (optionally a branch or folder from the link) and adds its text files to the project. Files that already exist, binary files and files over 512 KB are skipped and counted. The archive may be up to 25 MB, with up to 500 files.
       operationId: postProjectsByProjectIdImportGithub
@@ -5033,8 +5059,23 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-              example:
-                message: Could not reach GitHub. Please try again.
+              examples:
+                case1:
+                  summary: Could not reach GitHub. Please try again.
+                  value:
+                    message: Could not reach GitHub. Please try again.
+                case2:
+                  summary: GitHub did not return the repository archive.
+                  value:
+                    message: GitHub did not return the repository archive.
+                case3:
+                  summary: GitHub returned an unexpected download address.
+                  value:
+                    message: GitHub returned an unexpected download address.
+                case4:
+                  summary: Too many redirects while downloading from GitHub.
+                  value:
+                    message: Too many redirects while downloading from GitHub.
       summary: Switch the branch for everyone
       description: Switches the project to another branch of the imported repository. The first time a branch is loaded from GitHub. Everyone in the project gets `project.branch` and sees the files of the new branch.
       operationId: postProjectsByProjectIdBranch

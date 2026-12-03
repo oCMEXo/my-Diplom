@@ -91,7 +91,7 @@
   }
 }
 
-@media (pointer: coarse) {
+@media (hover: none), (pointer: coarse) {
   :where(
       button,
       select,

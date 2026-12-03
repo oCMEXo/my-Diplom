@@ -40,7 +40,7 @@ that the database does not have yet. Prisma records the applied ones in its own 
 [`infra/docker-compose.yml`](../../infra/docker-compose.yml) before the API starts.
 
 The CI pipeline (`.github/workflows/ci.yml`) also applies all migrations to an empty database on
-every push, so a broken migration is caught at once.
+every push to `main` and every pull request, so a broken migration is caught at once.
 
 `schema.sql` is generated from the schema with `pnpm db:schema-sql`
 (`prisma migrate diff --from-empty --to-schema-datamodel`). It is there so the whole structure can be

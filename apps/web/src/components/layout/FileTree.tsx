@@ -88,7 +88,7 @@ export function FileTree({
             <span className="truncate">{node.name}</span>
           </NavLink>
           {canEdit && (
-            <span className="touch-show flex w-0 shrink-0 items-center overflow-hidden opacity-0 group-focus-within/file:w-auto group-focus-within/file:pr-1.5 group-focus-within/file:opacity-100 group-hover/file:w-auto group-hover/file:pr-1.5 group-hover/file:opacity-100">
+            <span className="touch-show flex w-0 shrink-0 items-center overflow-hidden opacity-0 group-focus-within/file:w-auto group-focus-within/file:overflow-visible group-focus-within/file:pr-1.5 group-focus-within/file:opacity-100 group-hover/file:w-auto group-hover/file:pr-1.5 group-hover/file:opacity-100">
               <button
                 onClick={() => onRenameFile(node.file)}
                 aria-label={`Rename ${node.file.path}`}

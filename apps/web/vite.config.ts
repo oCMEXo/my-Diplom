@@ -23,6 +23,13 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,svg,woff2,ttf}"],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         navigateFallback: "/index.html",
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.endsWith("/language-model.json"),
+            handler: "StaleWhileRevalidate",
+            options: { cacheName: "language-model", expiration: { maxEntries: 1 } },
+          },
+        ],
       },
     }),
   ],

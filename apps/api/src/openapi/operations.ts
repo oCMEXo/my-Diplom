@@ -393,7 +393,7 @@ export const operations: Record<string, OperationDoc> = {
     auth: true,
     request: { path: "src/main.py" },
     response: { ...file, path: "src/main.py" },
-    errors: { ...fileAccess, 409: "A file with this name already exists" },
+    errors: { ...fileAccess, 400: "Only code files have a language", 409: "A file with this name already exists" },
   },
   "DELETE /projects/{projectId}/files/{fileId}": {
     summary: "Move a file to the trash",
@@ -426,7 +426,7 @@ export const operations: Record<string, OperationDoc> = {
     success: { status: 204, description: "The version is restored" },
     errors: {
       ...fileAccess,
-      404: ["Project not found, or you have no access to it", "Version not found"],
+      404: ["Project not found, or you have no access to it", "File not found", "Version not found"],
       502: "Could not restore the version: the collaboration server returned an error",
       503: "The collaboration server is not available. Please try later",
     },
@@ -584,7 +584,7 @@ export const operations: Record<string, OperationDoc> = {
       404: ["Project not found, or you have no access to it", "Repository or branch not found. Private repositories are not supported yet."],
       413: "The repository is too large (the archive is over 25 MB).",
       422: "Could not read the repository archive.",
-      502: "Could not reach GitHub. Please try again.",
+      502: ["Could not reach GitHub. Please try again.", "GitHub did not return the repository archive.", "GitHub returned an unexpected download address.", "Too many redirects while downloading from GitHub."],
     },
   },
   "POST /projects/{projectId}/github/branches": {
@@ -662,7 +662,7 @@ export const operations: Record<string, OperationDoc> = {
       404: ["Project not found, or you have no access to it", "Repository or branch not found. Private repositories are not supported yet."],
       413: "The repository is too large (the archive is over 25 MB).",
       422: "Could not read the repository archive.",
-      502: "Could not reach GitHub. Please try again.",
+      502: ["Could not reach GitHub. Please try again.", "GitHub did not return the repository archive.", "GitHub returned an unexpected download address.", "Too many redirects while downloading from GitHub."],
     },
   },
 

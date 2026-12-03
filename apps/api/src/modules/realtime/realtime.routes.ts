@@ -1,11 +1,9 @@
 import type { FastifyPluginAsync } from "fastify";
 import { z } from "zod";
-import { prisma } from "@collab/db";
 import { presenceFileMessageSchema } from "@collab/shared";
-import { requireProjectRole } from "../../lib/authorization.js";
-import { verifyAccessToken } from "../../lib/jwt.js";
 import { hub } from "../../lib/hub.js";
 import { notePresence, recordActive } from "../../lib/usage.js";
+import { authorizePresence, presenceUser } from "./realtime.service.js";
 
 const querySchema = z.object({
   token: z.string().min(1),
@@ -23,27 +21,17 @@ export const realtimeRoutes: FastifyPluginAsync = async (app) => {
       return;
     }
 
-    let userId: string;
-    try {
-      userId = verifyAccessToken(parsed.data.token).sub;
-    } catch {
-      socket.close(CLOSE_UNAUTHORIZED, "invalid token");
+    const access = await authorizePresence(parsed.data.token, parsed.data.projectId);
+    if (!access.ok) {
+      if (access.reason === "unauthorized") socket.close(CLOSE_UNAUTHORIZED, "invalid token");
+      else socket.close(CLOSE_FORBIDDEN, "not a project member");
       return;
     }
-
-    try {
-      await requireProjectRole(parsed.data.projectId, userId, "viewer");
-    } catch {
-      socket.close(CLOSE_FORBIDDEN, "not a project member");
-      return;
-    }
+    const { userId } = access;
 
     if (socket.readyState !== socket.OPEN) return;
 
-    const user = await prisma.user.findUnique({
-      where: { id: userId },
-      select: { id: true, name: true, isGuest: true },
-    });
+    const user = await presenceUser(userId);
     if (socket.readyState !== socket.OPEN) return;
 
     const projectId = parsed.data.projectId;

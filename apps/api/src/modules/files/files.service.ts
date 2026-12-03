@@ -128,6 +128,9 @@ export async function updateFile(
 ) {
   await requireProjectRole(projectId, userId, "editor");
   const existing = await findOwnedFile(projectId, fileId);
+  if (input.language !== undefined && existing.type !== "code") {
+    throw new AppError("Only code files have a language", 400);
+  }
 
   try {
     const file = await prisma.file.update({
@@ -137,7 +140,7 @@ export async function updateFile(
         ...(input.language !== undefined
           ? { language: input.language }
           : input.path !== undefined && existing.type === "code"
-            ? { language: inferLanguage(input.path) }
+            ? { language: inferLanguage(input.path) ?? existing.language }
             : {}),
       },
     });
