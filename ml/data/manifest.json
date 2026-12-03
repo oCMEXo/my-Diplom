@@ -1,0 +1,201 @@
+{
+  "settings": {
+    "seed": 20261203,
+    "max_files_per_language": 700,
+    "max_files_per_group": 15,
+    "val_share": 0.15,
+    "test_share": 0.15,
+    "snippets_per_language": 1500,
+    "max_snippets_per_file": 25,
+    "min_lines": 4,
+    "max_lines": 40,
+    "min_chars": 40,
+    "min_file_bytes": 200,
+    "max_file_bytes": 300000,
+    "max_line_length": 1000,
+    "max_average_line_length": 150
+  },
+  "total": 17322,
+  "languages": {
+    "python": {
+      "sources": [
+        "python-stdlib"
+      ],
+      "files_found": 10868,
+      "files": {
+        "train": 490,
+        "val": 105,
+        "test": 105
+      },
+      "snippets": {
+        "train": 1373,
+        "val": 301,
+        "test": 294
+      }
+    },
+    "javascript": {
+      "sources": [
+        "node-packages"
+      ],
+      "files_found": 16074,
+      "files": {
+        "train": 490,
+        "val": 105,
+        "test": 105
+      },
+      "snippets": {
+        "train": 1309,
+        "val": 294,
+        "test": 282
+      }
+    },
+    "typescript": {
+      "sources": [
+        "node-packages"
+      ],
+      "files_found": 1874,
+      "files": {
+        "train": 253,
+        "val": 55,
+        "test": 55
+      },
+      "snippets": {
+        "train": 1156,
+        "val": 228,
+        "test": 244
+      }
+    },
+    "java": {
+      "sources": [
+        "jdk-java-base"
+      ],
+      "files_found": 545,
+      "files": {
+        "train": 381,
+        "val": 82,
+        "test": 82
+      },
+      "snippets": {
+        "train": 1128,
+        "val": 241,
+        "test": 244
+      }
+    },
+    "c": {
+      "sources": [
+        "msvc-crt",
+        "node-packages",
+        "python-c-headers",
+        "windows-sdk"
+      ],
+      "files_found": 308,
+      "files": {
+        "train": 212,
+        "val": 46,
+        "test": 46
+      },
+      "snippets": {
+        "train": 990,
+        "val": 215,
+        "test": 211
+      }
+    },
+    "cpp": {
+      "sources": [
+        "msvc-crt",
+        "node-packages"
+      ],
+      "files_found": 368,
+      "files": {
+        "train": 257,
+        "val": 56,
+        "test": 55
+      },
+      "snippets": {
+        "train": 1152,
+        "val": 235,
+        "test": 240
+      }
+    },
+    "html": {
+      "sources": [
+        "node-packages"
+      ],
+      "files_found": 209,
+      "files": {
+        "train": 28,
+        "val": 15,
+        "test": 6
+      },
+      "snippets": {
+        "train": 571,
+        "val": 198,
+        "test": 88
+      }
+    },
+    "css": {
+      "sources": [
+        "node-packages"
+      ],
+      "files_found": 141,
+      "files": {
+        "train": 25,
+        "val": 15,
+        "test": 6
+      },
+      "snippets": {
+        "train": 507,
+        "val": 338,
+        "test": 148
+      }
+    },
+    "markdown": {
+      "sources": [
+        "node-packages"
+      ],
+      "files_found": 1417,
+      "files": {
+        "train": 490,
+        "val": 105,
+        "test": 105
+      },
+      "snippets": {
+        "train": 1353,
+        "val": 292,
+        "test": 291
+      }
+    },
+    "json": {
+      "sources": [
+        "node-packages"
+      ],
+      "files_found": 1298,
+      "files": {
+        "train": 490,
+        "val": 105,
+        "test": 105
+      },
+      "snippets": {
+        "train": 1417,
+        "val": 301,
+        "test": 301
+      }
+    },
+    "shell": {
+      "sources": [
+        "git-for-windows"
+      ],
+      "files_found": 81,
+      "files": {
+        "train": 56,
+        "val": 13,
+        "test": 12
+      },
+      "snippets": {
+        "train": 933,
+        "val": 235,
+        "test": 212
+      }
+    }
+  }
+}

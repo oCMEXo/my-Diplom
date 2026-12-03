@@ -7,6 +7,8 @@ export const filesService = {
   list: (projectId: string) => api.get<FileRecord[]>(`/projects/${projectId}/files`),
   create: (projectId: string, input: CreateFileInput) => api.post<FileRecord>(`/projects/${projectId}/files`, input),
   rename: (projectId: string, fileId: string, path: string) => api.patch<FileRecord>(`/projects/${projectId}/files/${fileId}`, { path }),
+  setLanguage: (projectId: string, fileId: string, language: string | null) =>
+    api.patch<FileRecord>(`/projects/${projectId}/files/${fileId}`, { language }),
   moveToTrash: (projectId: string, fileId: string) => api.delete<void>(`/projects/${projectId}/files/${fileId}`),
 
   trash: (projectId: string) => api.get<TrashedFile[]>(`/projects/${projectId}/files/trash`),

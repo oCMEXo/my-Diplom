@@ -1,0 +1,19 @@
+{
+  "sources": [
+    { "name": "python-stdlib", "language": "python", "dir": "<Python 3.12>/Lib" },
+    { "name": "node-packages", "language": "javascript", "dir": "<repo>/node_modules/.pnpm" },
+    { "name": "node-packages", "language": "typescript", "dir": "<repo>/node_modules/.pnpm" },
+    { "name": "jdk-java-base", "language": "java", "dir": "<JDK src.zip unpacked>/java.base" },
+    { "name": "python-c-headers", "language": "c", "dir": "<Python 3.12>/include" },
+    { "name": "msvc-crt", "language": "c", "dir": "<Visual Studio>/VC/Tools/MSVC/<version>/crt/src", "extensions": [".c"] },
+    { "name": "windows-sdk", "language": "c", "dir": "<Windows Kits>/10/Include", "extensions": [".c"] },
+    { "name": "node-packages", "language": "c", "dir": "<repo>/node_modules/.pnpm", "extensions": [".c"] },
+    { "name": "msvc-crt", "language": "cpp", "dir": "<Visual Studio>/VC/Tools/MSVC/<version>/crt/src" },
+    { "name": "node-packages", "language": "cpp", "dir": "<repo>/node_modules/.pnpm" },
+    { "name": "node-packages", "language": "html", "dir": "<repo>/node_modules/.pnpm" },
+    { "name": "node-packages", "language": "css", "dir": "<repo>/node_modules/.pnpm" },
+    { "name": "node-packages", "language": "markdown", "dir": "<repo>/node_modules/.pnpm" },
+    { "name": "node-packages", "language": "json", "dir": "<repo>/node_modules/.pnpm" },
+    { "name": "git-for-windows", "language": "shell", "dir": "<Git for Windows>" }
+  ]
+}

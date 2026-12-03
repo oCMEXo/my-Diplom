@@ -1,0 +1,5 @@
+data/dataset.jsonl
+sources.json
+.venv/
+.pytest_cache/
+data/scan-cache.json.gz

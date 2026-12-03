@@ -1,0 +1,624 @@
+{
+  "model": "Multinomial Naive Bayes on code-token counts",
+  "languages": [
+    "python",
+    "javascript",
+    "typescript",
+    "java",
+    "c",
+    "cpp",
+    "html",
+    "css",
+    "markdown",
+    "json",
+    "shell"
+  ],
+  "samples": {
+    "train": 11889,
+    "val": 2878,
+    "test": 2555
+  },
+  "chosen": {
+    "kinds": "words + pairs + line starts",
+    "limit": 5000,
+    "alpha": 0.03,
+    "accuracy": 0.8943710910354413,
+    "macroF1": 0.890297372219782
+  },
+  "test": {
+    "accuracy": 0.8755381604696674,
+    "macroF1": 0.8718316977658227,
+    "perClass": [
+      {
+        "language": "python",
+        "precision": 0.9927272727272727,
+        "recall": 0.9285714285714286,
+        "f1": 0.9595782073813708,
+        "support": 294
+      },
+      {
+        "language": "javascript",
+        "precision": 0.5771144278606966,
+        "recall": 0.8226950354609929,
+        "f1": 0.6783625730994152,
+        "support": 282
+      },
+      {
+        "language": "typescript",
+        "precision": 0.7551020408163265,
+        "recall": 0.45491803278688525,
+        "f1": 0.5677749360613811,
+        "support": 244
+      },
+      {
+        "language": "java",
+        "precision": 0.9539748953974896,
+        "recall": 0.9344262295081968,
+        "f1": 0.9440993788819876,
+        "support": 244
+      },
+      {
+        "language": "c",
+        "precision": 0.9212962962962963,
+        "recall": 0.943127962085308,
+        "f1": 0.9320843091334895,
+        "support": 211
+      },
+      {
+        "language": "cpp",
+        "precision": 0.9259259259259259,
+        "recall": 0.9375,
+        "f1": 0.9316770186335404,
+        "support": 240
+      },
+      {
+        "language": "html",
+        "precision": 0.9821428571428571,
+        "recall": 0.625,
+        "f1": 0.7638888888888888,
+        "support": 88
+      },
+      {
+        "language": "css",
+        "precision": 0.9548387096774194,
+        "recall": 1.0,
+        "f1": 0.976897689768977,
+        "support": 148
+      },
+      {
+        "language": "markdown",
+        "precision": 0.8476190476190476,
+        "recall": 0.9175257731958762,
+        "f1": 0.8811881188118812,
+        "support": 291
+      },
+      {
+        "language": "json",
+        "precision": 0.9801980198019802,
+        "recall": 0.9867109634551495,
+        "f1": 0.9834437086092715,
+        "support": 301
+      },
+      {
+        "language": "shell",
+        "precision": 0.9901960784313726,
+        "recall": 0.9528301886792453,
+        "f1": 0.9711538461538461,
+        "support": 212
+      }
+    ],
+    "confusion": [
+      [
+        273,
+        4,
+        0,
+        0,
+        3,
+        2,
+        0,
+        3,
+        6,
+        1,
+        2
+      ],
+      [
+        0,
+        232,
+        28,
+        6,
+        0,
+        5,
+        0,
+        0,
+        8,
+        3,
+        0
+      ],
+      [
+        0,
+        128,
+        111,
+        1,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        9,
+        2,
+        228,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        199,
+        5,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        13,
+        225,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        9,
+        1,
+        1,
+        0,
+        0,
+        55,
+        2,
+        18,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        148,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        18,
+        5,
+        0,
+        0,
+        0,
+        1,
+        0,
+        267,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        297,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        202
+      ]
+    ],
+    "byLength": [
+      {
+        "bucket": "4-10 lines",
+        "samples": 499,
+        "accuracy": 0.8537074148296593
+      },
+      {
+        "bucket": "11-20 lines",
+        "samples": 768,
+        "accuracy": 0.8541666666666666
+      },
+      {
+        "bucket": "21-40 lines",
+        "samples": 1288,
+        "accuracy": 0.8967391304347826
+      }
+    ],
+    "confident": {
+      "threshold": 0.6,
+      "share": 0.901761252446184,
+      "accuracy": 0.9197048611111112
+    },
+    "calibration": {
+      "temperature": 0.9461,
+      "lengthPower": 0.75,
+      "suggestFrom": 0.6,
+      "logLossBefore": 2.631145777548231,
+      "logLossAfter": 0.42519608412727516,
+      "confidentBefore": {
+        "share": 0.9960861056751468,
+        "accuracy": 0.8781925343811395
+      }
+    },
+    "noKnownFeatures": 1
+  },
+  "comparison": {
+    "baseline": {
+      "name": "always the most common language",
+      "accuracy": 0.1178082191780822,
+      "macroF1": 0.019162210338680926
+    },
+    "logisticRegression": {
+      "valMacroF1": 0.8497735457363151,
+      "accuracy": 0.8939334637964775,
+      "macroF1": 0.8901894994685583
+    }
+  },
+  "search": [
+    {
+      "kinds": "words",
+      "limit": 2000,
+      "alpha": 0.01,
+      "accuracy": 0.8293954134815844,
+      "macroF1": 0.8219083634141662
+    },
+    {
+      "kinds": "words",
+      "limit": 2000,
+      "alpha": 0.03,
+      "accuracy": 0.8359972202918694,
+      "macroF1": 0.8293374422986699
+    },
+    {
+      "kinds": "words",
+      "limit": 2000,
+      "alpha": 0.1,
+      "accuracy": 0.8436414176511466,
+      "macroF1": 0.8385110196363722
+    },
+    {
+      "kinds": "words",
+      "limit": 2000,
+      "alpha": 0.3,
+      "accuracy": 0.8492008339124392,
+      "macroF1": 0.8446207303114562
+    },
+    {
+      "kinds": "words",
+      "limit": 2000,
+      "alpha": 1.0,
+      "accuracy": 0.8485059068797777,
+      "macroF1": 0.8442003782705036
+    },
+    {
+      "kinds": "words",
+      "limit": 5000,
+      "alpha": 0.01,
+      "accuracy": 0.8196664350243225,
+      "macroF1": 0.8118318304964653
+    },
+    {
+      "kinds": "words",
+      "limit": 5000,
+      "alpha": 0.03,
+      "accuracy": 0.8280055594162613,
+      "macroF1": 0.8220639628381118
+    },
+    {
+      "kinds": "words",
+      "limit": 5000,
+      "alpha": 0.1,
+      "accuracy": 0.8353022932592078,
+      "macroF1": 0.8298974946902646
+    },
+    {
+      "kinds": "words",
+      "limit": 5000,
+      "alpha": 0.3,
+      "accuracy": 0.8457261987491314,
+      "macroF1": 0.8416432566586409
+    },
+    {
+      "kinds": "words",
+      "limit": 5000,
+      "alpha": 1.0,
+      "accuracy": 0.8492008339124392,
+      "macroF1": 0.8456630149850415
+    },
+    {
+      "kinds": "words",
+      "limit": 10000,
+      "alpha": 0.01,
+      "accuracy": 0.799513551077137,
+      "macroF1": 0.7780658118368152
+    },
+    {
+      "kinds": "words",
+      "limit": 10000,
+      "alpha": 0.03,
+      "accuracy": 0.8075052119527449,
+      "macroF1": 0.790910696197973
+    },
+    {
+      "kinds": "words",
+      "limit": 10000,
+      "alpha": 0.1,
+      "accuracy": 0.8227936066712995,
+      "macroF1": 0.8128902259001016
+    },
+    {
+      "kinds": "words",
+      "limit": 10000,
+      "alpha": 0.3,
+      "accuracy": 0.8328700486448923,
+      "macroF1": 0.8258665525139149
+    },
+    {
+      "kinds": "words",
+      "limit": 10000,
+      "alpha": 1.0,
+      "accuracy": 0.8432939541348159,
+      "macroF1": 0.8392488485334076
+    },
+    {
+      "kinds": "words + pairs",
+      "limit": 2000,
+      "alpha": 0.01,
+      "accuracy": 0.8467685892981237,
+      "macroF1": 0.8425801054683639
+    },
+    {
+      "kinds": "words + pairs",
+      "limit": 2000,
+      "alpha": 0.03,
+      "accuracy": 0.84954829742877,
+      "macroF1": 0.845608224784887
+    },
+    {
+      "kinds": "words + pairs",
+      "limit": 2000,
+      "alpha": 0.1,
+      "accuracy": 0.8505906879777624,
+      "macroF1": 0.8469790657049404
+    },
+    {
+      "kinds": "words + pairs",
+      "limit": 2000,
+      "alpha": 0.3,
+      "accuracy": 0.8519805420430855,
+      "macroF1": 0.8480469742701504
+    },
+    {
+      "kinds": "words + pairs",
+      "limit": 2000,
+      "alpha": 1.0,
+      "accuracy": 0.8481584433634468,
+      "macroF1": 0.8435453253882657
+    },
+    {
+      "kinds": "words + pairs",
+      "limit": 5000,
+      "alpha": 0.01,
+      "accuracy": 0.8679638637943016,
+      "macroF1": 0.86497718666057
+    },
+    {
+      "kinds": "words + pairs",
+      "limit": 5000,
+      "alpha": 0.03,
+      "accuracy": 0.8703961084086171,
+      "macroF1": 0.8676088539131489
+    },
+    {
+      "kinds": "words + pairs",
+      "limit": 5000,
+      "alpha": 0.1,
+      "accuracy": 0.8717859624739402,
+      "macroF1": 0.8687138360193014
+    },
+    {
+      "kinds": "words + pairs",
+      "limit": 5000,
+      "alpha": 0.3,
+      "accuracy": 0.8728283530229326,
+      "macroF1": 0.8696984853388726
+    },
+    {
+      "kinds": "words + pairs",
+      "limit": 5000,
+      "alpha": 1.0,
+      "accuracy": 0.873870743571925,
+      "macroF1": 0.8704155127577501
+    },
+    {
+      "kinds": "words + pairs",
+      "limit": 10000,
+      "alpha": 0.01,
+      "accuracy": 0.8686587908269632,
+      "macroF1": 0.865826414238655
+    },
+    {
+      "kinds": "words + pairs",
+      "limit": 10000,
+      "alpha": 0.03,
+      "accuracy": 0.8690062543432939,
+      "macroF1": 0.8663708701309191
+    },
+    {
+      "kinds": "words + pairs",
+      "limit": 10000,
+      "alpha": 0.1,
+      "accuracy": 0.872133425990271,
+      "macroF1": 0.8699376017382549
+    },
+    {
+      "kinds": "words + pairs",
+      "limit": 10000,
+      "alpha": 0.3,
+      "accuracy": 0.8759555246699097,
+      "macroF1": 0.8738316897153869
+    },
+    {
+      "kinds": "words + pairs",
+      "limit": 10000,
+      "alpha": 1.0,
+      "accuracy": 0.8714384989576095,
+      "macroF1": 0.8683762895913009
+    },
+    {
+      "kinds": "words + pairs + line starts",
+      "limit": 2000,
+      "alpha": 0.01,
+      "accuracy": 0.8766504517025713,
+      "macroF1": 0.8714518557332234
+    },
+    {
+      "kinds": "words + pairs + line starts",
+      "limit": 2000,
+      "alpha": 0.03,
+      "accuracy": 0.8773453787352328,
+      "macroF1": 0.8723419306222406
+    },
+    {
+      "kinds": "words + pairs + line starts",
+      "limit": 2000,
+      "alpha": 0.1,
+      "accuracy": 0.8756080611535789,
+      "macroF1": 0.8706932167801348
+    },
+    {
+      "kinds": "words + pairs + line starts",
+      "limit": 2000,
+      "alpha": 0.3,
+      "accuracy": 0.873870743571925,
+      "macroF1": 0.869048193935586
+    },
+    {
+      "kinds": "words + pairs + line starts",
+      "limit": 2000,
+      "alpha": 1.0,
+      "accuracy": 0.873870743571925,
+      "macroF1": 0.8692457326892495
+    },
+    {
+      "kinds": "words + pairs + line starts",
+      "limit": 5000,
+      "alpha": 0.01,
+      "accuracy": 0.8922863099374566,
+      "macroF1": 0.8881633191173013
+    },
+    {
+      "kinds": "words + pairs + line starts",
+      "limit": 5000,
+      "alpha": 0.03,
+      "accuracy": 0.8943710910354413,
+      "macroF1": 0.890297372219782
+    },
+    {
+      "kinds": "words + pairs + line starts",
+      "limit": 5000,
+      "alpha": 0.1,
+      "accuracy": 0.8922863099374566,
+      "macroF1": 0.888119265843093
+    },
+    {
+      "kinds": "words + pairs + line starts",
+      "limit": 5000,
+      "alpha": 0.3,
+      "accuracy": 0.8922863099374566,
+      "macroF1": 0.8882602558911157
+    },
+    {
+      "kinds": "words + pairs + line starts",
+      "limit": 5000,
+      "alpha": 1.0,
+      "accuracy": 0.8877692842251563,
+      "macroF1": 0.8836136804019542
+    },
+    {
+      "kinds": "words + pairs + line starts",
+      "limit": 10000,
+      "alpha": 0.01,
+      "accuracy": 0.8902015288394719,
+      "macroF1": 0.8875733533142757
+    },
+    {
+      "kinds": "words + pairs + line starts",
+      "limit": 10000,
+      "alpha": 0.03,
+      "accuracy": 0.8922863099374566,
+      "macroF1": 0.8899413609846453
+    },
+    {
+      "kinds": "words + pairs + line starts",
+      "limit": 10000,
+      "alpha": 0.1,
+      "accuracy": 0.8936761640027797,
+      "macroF1": 0.891230556782876
+    },
+    {
+      "kinds": "words + pairs + line starts",
+      "limit": 10000,
+      "alpha": 0.3,
+      "accuracy": 0.8943710910354413,
+      "macroF1": 0.8918065080516967
+    },
+    {
+      "kinds": "words + pairs + line starts",
+      "limit": 10000,
+      "alpha": 1.0,
+      "accuracy": 0.8905489923558026,
+      "macroF1": 0.8876036591240193
+    }
+  ],
+  "modelSize": {
+    "features": 5000,
+    "bytes": 533273
+  },
+  "seconds": 34
+}

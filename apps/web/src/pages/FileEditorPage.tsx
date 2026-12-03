@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useOutletContext, useParams, useSearchParams } from "react-router-dom";
-import { Eye, History, MessageSquarePlus, Play, Square } from "lucide-react";
-import { describeLanguage, inferLanguage, toRunnableLanguage } from "@collab/shared";
+import { Eye, History, MessageSquarePlus, Play, Sparkles, Square } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { describeLanguage, inferLanguage, languageName, toRunnableLanguage } from "@collab/shared";
 import { BoardEditor } from "../components/BoardEditor";
 import { CollabEditor, type EditorController } from "../components/CollabEditor";
 import { FileTabs } from "../components/FileTabs";
@@ -19,6 +20,8 @@ import { rememberFile } from "../lib/last-file";
 import { useAnnounceFile, useFollowing, useRun } from "../lib/RealtimeContext";
 import type { ProjectOutletContext } from "./ProjectPage";
 import { runsService } from "../services/collaboration.service";
+import { filesService } from "../services/files.service";
+import { useLanguageGuess } from "../lib/language-guess";
 
 const DEFAULT_TITLE = "Collab: work on a project together";
 
@@ -42,6 +45,12 @@ export function FileEditorPage() {
   const [languagesOpen, setLanguagesOpen] = useState(false);
   const { following, follow } = useFollowing();
   useAnnounceFile(file?.id);
+  const queryClient = useQueryClient();
+  const [savingLanguage, setSavingLanguage] = useState(false);
+  const [languageError, setLanguageError] = useState<string | null>(null);
+  const unknownLanguage =
+    !!file && file.type === "code" && describeLanguage(file.path, file.language ?? inferLanguage(file.path)).support === "text";
+  const guess = useLanguageGuess(activeController, unknownLanguage && canEdit);
 
   useEffect(() => {
     controller.current = null;
@@ -111,6 +120,28 @@ export function FileEditorPage() {
       >
         {languageInfo.support === "text" ? "Text" : languageInfo.name}
       </button>
+      {guess && (
+        <button
+          onClick={async () => {
+            setSavingLanguage(true);
+            setLanguageError(null);
+            try {
+              await filesService.setLanguage(projectId, file.id, guess.language);
+              await queryClient.invalidateQueries({ queryKey: ["files", projectId] });
+            } catch (err) {
+              setLanguageError(err instanceof ApiError ? err.message : "Could not set the language");
+            } finally {
+              setSavingLanguage(false);
+            }
+          }}
+          disabled={savingLanguage}
+          title={languageError ?? `The model is ${Math.round(guess.probability * 100)}% sure. Click to highlight and run it as ${languageName(guess.language)}.`}
+          className="inline-flex shrink-0 items-center gap-1 rounded-md bg-accent/15 px-1.5 py-0.5 text-xs font-medium text-accent-ink transition hover:bg-accent/25 disabled:opacity-50"
+        >
+          <Sparkles size={12} />
+          {languageError ? "Try again" : `Looks like ${languageName(guess.language)}`}
+        </button>
+      )}
       {languagesOpen && <LanguagesDialog onClose={() => setLanguagesOpen(false)} />}
     </>
   );

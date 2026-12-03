@@ -92,6 +92,22 @@ data access. Which requirement is where, and how to check it, is in [docs/backen
 The API tests cover 94% of the code; `pnpm --filter @collab/api test:coverage` shows it, and the build
 fails below 70%.
 
+## Machine learning
+
+A file without a known extension (say, `script`) used to open as plain text. A small model trained in
+Python with scikit-learn now reads the code and offers "Looks like Python" in the editor; one click sets
+the language. It is a Naive Bayes classifier over code tokens for 11 languages, trained on 17,322 real
+snippets, with 87.6% accuracy on code from packages it never saw. The report (dataset, preprocessing,
+model, results, how to use it) is in [docs/ml](docs/ml/README.md), the code in [ml](ml).
+
+```bash
+cd ml
+python -m venv .venv && .venv/Scripts/activate
+pip install -r requirements.txt
+python predict.py some_file
+python -m pytest
+```
+
 ## API documentation
 
 The REST API is described in OpenAPI 3.0, made from the code and checked with Redocly. Everything is
@@ -231,6 +247,7 @@ More in [docs/deploy-gcp.md](docs/deploy-gcp.md) and [docs/roadmap.md](docs/road
 - [docs/thesis](docs/thesis): thesis chapters
 - [docs/backend](docs/backend/README.md): back end (layers, error handling, logging, coverage)
 - [docs/cloud](docs/cloud/README.md): cloud (architecture, resources, secrets, firewall, deploy from scratch)
+- [docs/ml](docs/ml/README.md): machine learning (dataset, preprocessing, model, results, usage)
 - [docs/api](docs/api/README.md): API documentation (OpenAPI file, getting started, integration guides)
 - Swagger UI: `http://localhost:3001/docs`, Redoc: `http://localhost:3001/docs/reference` while the API is running
 
