@@ -115,6 +115,19 @@ services:
     depends_on:
       postgres: { condition: service_healthy }
 
+  backup-upload:
+    image: google/cloud-sdk:alpine
+    restart: unless-stopped
+    environment:
+      BACKUP_BUCKET: ${BACKUP_BUCKET}
+    entrypoint:
+      - sh
+      - -c
+      - while true; do gcloud storage rsync /backups gs://$$BACKUP_BUCKET/backups --exclude='.*\.tmp$$' --quiet || echo "backup upload failed" >&2; sleep 3600; done
+    volumes:
+      - backups:/backups:ro
+    depends_on: [backup]
+
   caddy:
     image: caddy:2
     restart: unless-stopped

@@ -8,24 +8,51 @@ BASE=/opt/collab
 ENV_FILE=$BASE/.env
 
 mkdir -p "$BASE"
-if [ ! -f "$ENV_FILE" ]; then
-  password=$(openssl rand -hex 24)
-  umask 077
-  cat > "$ENV_FILE" <<EOF
-SITE_DOMAIN=$DOMAIN
-POSTGRES_PASSWORD=$password
-DATABASE_URL=postgresql://collab:$password@postgres:5432/collab?schema=public
-JWT_ACCESS_SECRET=$(openssl rand -hex 48)
-JWT_REFRESH_SECRET=$(openssl rand -hex 48)
-CORS_ORIGIN=https://$DOMAIN
-RATE_LIMIT_PER_MINUTE=600
-RATE_LIMIT_AUTH_PER_MINUTE=20
-TRUST_PROXY=true
-RUN_ACCESS_CODE=$(openssl rand -hex 12)
-EOF
-  echo "created $ENV_FILE with new secrets"
-fi
-sed -i "s|^SITE_DOMAIN=.*|SITE_DOMAIN=$DOMAIN|; s|^CORS_ORIGIN=.*|CORS_ORIGIN=https://$DOMAIN|" "$ENV_FILE"
+umask 077
+touch "$ENV_FILE"
+
+read_env() {
+  grep -E "^$1=" "$ENV_FILE" | head -1 | cut -d= -f2- || true
+}
+
+set_env() {
+  if grep -q "^$1=" "$ENV_FILE"; then
+    sed -i "s|^$1=.*|$1=$2|" "$ENV_FILE"
+  else
+    echo "$1=$2" >> "$ENV_FILE"
+  fi
+}
+
+default_env() {
+  grep -q "^$1=" "$ENV_FILE" || echo "$1=$2" >> "$ENV_FILE"
+}
+
+secret() {
+  local var=$1 name=$2 bytes=$3 value
+  value=$(gcloud secrets versions access latest --secret="collab-$name" 2>/dev/null || true)
+  if [ -z "$value" ]; then
+    value=$(read_env "$var")
+    [ -n "$value" ] || value=$(openssl rand -hex "$bytes")
+    printf '%s' "$value" | gcloud secrets versions add "collab-$name" --data-file=- >/dev/null
+    echo "stored collab-$name in Secret Manager"
+  fi
+  set_env "$var" "$value"
+}
+
+secret JWT_ACCESS_SECRET jwt-access-secret 48
+secret JWT_REFRESH_SECRET jwt-refresh-secret 48
+secret POSTGRES_PASSWORD postgres-password 24
+secret RUN_ACCESS_CODE run-access-code 12
+
+set_env DATABASE_URL "postgresql://collab:$(read_env POSTGRES_PASSWORD)@postgres:5432/collab?schema=public"
+set_env SITE_DOMAIN "$DOMAIN"
+set_env CORS_ORIGIN "https://$DOMAIN"
+default_env RATE_LIMIT_PER_MINUTE 600
+default_env RATE_LIMIT_AUTH_PER_MINUTE 20
+default_env TRUST_PROXY true
+
+project=$(curl -fsS -H "Metadata-Flavor: Google" http://metadata.google.internal/computeMetadata/v1/project/project-id)
+set_env BACKUP_BUCKET "$project-collab-backups"
 
 rm -rf "$BASE/src.new"
 mkdir -p "$BASE/src.new/infra/gcp/web"

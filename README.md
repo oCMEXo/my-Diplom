@@ -195,7 +195,10 @@ order of edits, and offline work needs no extra logic. The full tables are in
   its own user-space kernel (`SANDBOX_RUNTIME=runsc`).
 - **Limits.** Projects per person, files per project and runs per minute (`MAX_PROJECTS_PER_USER`,
   `MAX_FILES_PER_PROJECT`, `RUNS_PER_MINUTE`).
-- **Backups.** The `backup` service dumps the database every day and keeps 7 days.
+- **Backups.** The `backup` service dumps the database every day and keeps 7 days on the VM; copies go to
+  a Cloud Storage bucket that keeps them 30 days.
+- **Cloud.** Secrets are in Secret Manager, the VM runs as its own service account, and only ports 80 and
+  443 are open for the site. Resources, firewall and deploying from scratch: [docs/cloud](docs/cloud/README.md).
 - **Health.** `/health/ready` answers 200 only when the database and Redis work; point an uptime monitor
   at it. Errors from browsers go to the server log.
 - **Usage numbers.** `pnpm --filter @collab/api stats` prints active and returning people, sessions with
@@ -227,6 +230,7 @@ More in [docs/deploy-gcp.md](docs/deploy-gcp.md) and [docs/roadmap.md](docs/road
   [docs/deploy-aws.md](docs/deploy-aws.md): deployment
 - [docs/thesis](docs/thesis): thesis chapters
 - [docs/backend](docs/backend/README.md): back end (layers, error handling, logging, coverage)
+- [docs/cloud](docs/cloud/README.md): cloud (architecture, resources, secrets, firewall, deploy from scratch)
 - [docs/api](docs/api/README.md): API documentation (OpenAPI file, getting started, integration guides)
 - Swagger UI: `http://localhost:3001/docs`, Redoc: `http://localhost:3001/docs/reference` while the API is running
 
